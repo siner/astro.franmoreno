@@ -16,8 +16,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@astrojs/mdx": "^7.0.8",
-    "@astrojs/react": "^6.0.6",
+    "@astrojs/mdx": "^8.0.0",
+    "@astrojs/react": "^7.0.0",
     "@astrojs/sitemap": "^3.7.8",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
