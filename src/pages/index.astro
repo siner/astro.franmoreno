@@ -1,299 +1,161 @@
 ---
 import Layout from '../layouts/Layout.astro'
-import Project from '../components/project.astro'
-import Post from '../components/post.astro'
-import Stack from '../components/stack.astro'
-import HeroSection from '../components/HeroSection.astro'
-import nibImage from '../assets/nib.webp'
+import PromptLine from '../components/ui/PromptLine.astro'
+import PageTitle from '../components/ui/PageTitle.astro'
+import SectionTitle from '../components/ui/SectionTitle.astro'
+import Button from '../components/ui/Button.astro'
+import TerminalCard from '../components/ui/TerminalCard.astro'
+import Tag from '../components/ui/Tag.astro'
+import { getProjects } from '../lib/projects'
+import { getPublishedPosts } from '../lib/posts'
+import { isoDate } from '../lib/format'
 
-import { getCollection } from 'astro:content'
+// Contenido de la tarjeta "ahora.md": edítalo aquí.
+const enQueAndo = [
+  'Floorman, en producción en casinos',
+  'ResGes, gastos para hostelería',
+  'Consultoría desde Origen Modular',
+  'Podcast: Necesito un Arma'
+]
+const stackHabitual = 'React · Next.js · Astro · Cloudflare · Supabase'
 
-const posts = await getCollection('blog')
+const projects = await getProjects()
+const posts = (await getPublishedPosts()).slice(0, 3)
 
-posts.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+const rows = projects.map((p) => {
+  const external = !p.data.caseStudy && !!p.data.url
+  const href = p.data.caseStudy ? `/proyectos/${p.id}` : p.data.url
+  return { project: p, href, external }
+})
 ---
 
 <Layout
   title="Fran Moreno — Desarrollador Web Frontend (React, Next.js, Astro)"
   description="Soy Fran Moreno, ingeniero informático y desarrollador web frontend con más de 15 años de experiencia. Especializado en React, Next.js, Astro y Cloudflare. Blog, proyectos y CV."
 >
-  <HeroSection />
-
-  <div class="mx-auto max-w-7xl px-6 lg:px-8">
-    <div class="mx-auto max-w-2xl lg:max-w-none py-16 sm:py-24">
-      <div class="space-y-4">
-        <div
-          class="flex flex-col md:flex-row items-start md:items-center justify-between"
+  <section
+    class="flex flex-wrap items-center gap-x-16 gap-y-10 py-[clamp(48px,8vw,104px)]"
+  >
+    <div class="flex-[1_1_460px] min-w-0">
+      <PromptLine command="whoami" />
+      <PageTitle>Fran Moreno</PageTitle>
+      <p
+        class="mt-6 mb-0 text-[clamp(18px,1.8vw,21px)] leading-[1.55] text-mut max-w-[52ch]"
+      >
+        Ingeniero informático, más de 15 años haciendo web. Ahora construyo y
+        lanzo productos propios con Next.js, Astro y Cloudflare, y escribo
+        sobre lo que aprendo.
+      </p>
+      <div class="flex flex-wrap gap-3 mt-8">
+        <Button href="#proyectos">ver proyectos</Button>
+        <Button href="mailto:fran@franmoreno.com" variant="secondary"
+          >contactar</Button
         >
-          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">
-            Últimos artículos
-          </h2>
-          <a
-            href="/blog"
-            class="text-sm font-semibold leading-6 text-indigo-600 dark:text-indigo-300 hover:text-indigo-500 dark:hover:text-indigo-200 transition-colors"
-          >
-            Ver todos <span aria-hidden="true">→</span>
-          </a>
-        </div>
-        <p class="text-lg text-gray-600 dark:text-gray-300">
-          Explora mis últimas publicaciones sobre desarrollo web, tecnología y
-          experiencias.
-        </p>
-      </div>
-
-      <div class="mt-10">
-        <div class="grid gap-8 sm:grid-cols-2">
-          {
-            posts
-              .slice(0, 2)
-              .map((post) => (
-                <Post
-                  url={'/blog/' + post.id.replace(/\.md$/, '')}
-                  heroImage={post.data.heroImage}
-                  heroAlt={post.data.altImage}
-                  title={post.data.title}
-                  date={post.data.pubDate}
-                  tags={post.data.tags}
-                />
-              ))
-          }
-        </div>
       </div>
     </div>
+    <TerminalCard filename="ahora.md" class="flex-[1_1_380px] min-w-0">
+      <span class="text-mut"># En qué ando</span>
+      {
+        enQueAndo.map((item) => (
+          <span>
+            <span class="text-acc">→</span> {item}
+          </span>
+        ))
+      }
+      <span class="text-mut mt-1.5"># Stack habitual</span>
+      <span>{stackHabitual}</span>
+    </TerminalCard>
+  </section>
 
-    <div class="mx-auto max-w-2xl lg:max-w-none py-16 sm:py-24">
-      <div class="space-y-4">
-        <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Proyectos</h2>
-        <p class="text-lg text-gray-600 dark:text-gray-300">
-          Una selección de mis proyectos personales y profesionales.
-        </p>
-      </div>
-
-      <div class="mt-10">
-        <Project
-          title="nib"
-          badge="Nuevo"
-          url="https://mynib.dev"
-          image={nibImage}
-          imageAlt="nib — from napkin sketch to agent-ready spec: fotos, notas de voz y párrafos a medias se convierten en un PRD.md"
-          featured
-        >
-          <p>
-            Convierte fotos de notas a mano, audios y textos sueltos en un <strong
-              >PRD.md</strong
-            > estructurado que agentes como <span
-              class="font-bold text-indigo-600 dark:text-indigo-300"
-              >Claude Code</span
-            >, Cursor o Codex pueden ejecutar sin ambigüedades. Lee la idea, la
-            devuelve resumida señalando contradicciones, pregunta lo que falta y
-            genera la especificación. Desarrollado con <a
-              class="font-bold hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors"
-              href="https://astro.build"
-              target="_blank"
+  <section id="proyectos" class="py-[clamp(32px,5vw,56px)]">
+    <SectionTitle title="proyectos">{rows.length} en marcha</SectionTitle>
+    <div class="bg-card border border-line rounded-[10px] overflow-hidden">
+      {
+        rows.map(({ project: p, href, external }) => {
+          const content = (
+            <>
+              <span class="font-mono font-bold text-base text-ink min-[860px]:flex-[0_0_190px]">
+                {p.data.name}
+                {p.data.featured && (
+                  <span class="ml-1.5 font-medium text-xs text-acc border border-acc rounded px-1.5 py-px">
+                    destacado
+                  </span>
+                )}
+              </span>
+              <span class="flex-[1_1_320px] min-w-0 text-mut">
+                {p.data.tagline}
+              </span>
+              <span class="hidden min-[860px]:block font-mono flex-[0_0_180px] text-[13.5px] text-mut">
+                {p.data.stack.join(' · ')}
+              </span>
+              <span class="font-mono flex-none text-[13.5px] text-ink">
+                {p.data.url && p.data.urlLabel
+                  ? `${p.data.urlLabel} ↗`
+                  : 'uso propio'}
+              </span>
+            </>
+          )
+          const cls =
+            'flex flex-wrap items-baseline gap-x-6 gap-y-1 px-5 py-[18px] border-t border-line first:border-t-0'
+          return href ? (
+            <a
+              href={href}
+              class={cls}
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noopener noreferrer' : undefined}
             >
-              Astro
-            </a> sobre <a
-              class="font-bold hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors"
-              href="https://www.cloudflare.com/"
-              target="_blank"
-            >
-              Cloudflare
+              {content}
             </a>
-          </p>
-        </Project>
-      </div>
-
-      <div class="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-        <Project
-          title="Mi web"
-          github="https://github.com/siner/astro.franmoreno"
-        >
-          <p>
-            Esta web, hecha con el framework <a
-              class="font-bold hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors"
-              href="https://astro.build"
-              target="_blank"
-            >
-              Astro
-            </a>
-          </p>
-        </Project>
-
-        <Project
-          title="Torneos Poker Live"
-          github="https://github.com/siner/nextjs.torneospokerlive"
-          url="https://torneospokerlive.com"
-        >
-          <p>
-            Web informativa sobre torneos de Poker en vivo en todos los casinos
-            de España, desarrollada con el framework <a
-              class="font-bold hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors"
-              href="https://nextjs.org/"
-              target="_blank"
-            >
-              NextJS
-            </a> y <a
-              class="font-bold hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors"
-              href="https://supabase.com"
-              target="_blank"
-            >
-              Supabase
-            </a> como backend.
-          </p>
-        </Project>
-
-        <Project title="PokerReads" url="https://pokerreads.app">
-          <p>
-            MicroSaaS mobile-first para usar en vivo mientras juegas al poker.
-            Apunta notas y manos sobre otros jugadores, compártelas con la
-            comunidad y aprovecha la integración con <span
-              class="font-bold text-indigo-600 dark:text-indigo-300"
-            >
-              IA
-            </span>. Desarrollado con <a
-              class="font-bold hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors"
-              href="https://nextjs.org/"
-              target="_blank"
-            >
-              NextJS
-            </a> y <a
-              class="font-bold hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors"
-              href="https://www.cloudflare.com/"
-              target="_blank"
-            >
-              Cloudflare
-            </a>
-          </p>
-        </Project>
-
-        <Project title="ResGes" url="https://resges.es">
-          <p>
-            SaaS para hostelería que permite a los dueños de bares y
-            restaurantes gestionar sus finanzas, con funcionalidades integradas
-            con <span class="font-bold text-indigo-600 dark:text-indigo-300">
-              IA
-            </span> para automatizar tareas. Desarrollado con <a
-              class="font-bold hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors"
-              href="https://nextjs.org/"
-              target="_blank"
-            >
-              NextJS
-            </a>
-          </p>
-        </Project>
-
-        <Project title="Origen Modular" url="https://origenmodular.com">
-          <p>
-            Mi empresa: desde aquí presto los trabajos de consultoría técnica,
-            desarrollo web y formación. Web desarrollada con <a
-              class="font-bold hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors"
-              href="https://astro.build"
-              target="_blank"
-            >
-              Astro
-            </a>
-          </p>
-        </Project>
-
-        <Project title="Mi Bankroll" url="https://mibankroll.com">
-          <p>
-            SaaS de gestión de banca para jugadores de poker. Lleva el control
-            de tus sesiones, resultados y evolución del bankroll. Desarrollado
-            con <a
-              class="font-bold hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors"
-              href="https://nextjs.org/"
-              target="_blank"
-            >
-              NextJS
-            </a>
-          </p>
-        </Project>
-      </div>
+          ) : (
+            <div class={cls}>{content}</div>
+          )
+        })
+      }
     </div>
-  </div>
+  </section>
 
-  <div class="mx-auto max-w-7xl px-6 lg:px-8 py-16 sm:py-24">
-    <div class="mx-auto max-w-2xl lg:max-w-none text-center">
-      <h2 class="text-3xl font-bold tracking-tight sm:text-4xl mb-10">
-        Stack Tecnológico
+  <section id="articulos" class="py-[clamp(32px,5vw,56px)]">
+    <SectionTitle title="blog">
+      <a href="/blog" class="inline-block py-2.5">ver todos →</a>
+    </SectionTitle>
+    <div
+      class="grid gap-5 grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))]"
+    >
+      {
+        posts.map((post) => (
+          <article class="relative flex flex-col gap-3 p-6 bg-card border border-line rounded-[10px]">
+            <div class="flex flex-wrap gap-x-2 font-mono text-[13.5px] text-mut min-w-0">
+              <span>{isoDate(post.data.pubDate)}</span>
+              {post.data.tags.slice(0, 2).map((tag) => (
+                <span class="relative z-10">
+                  <Tag tag={tag} />
+                </span>
+              ))}
+            </div>
+            <a
+              href={`/blog/${post.id.replace(/\.md$/, '')}`}
+              class="font-semibold text-xl leading-[1.3] text-ink after:absolute after:inset-0"
+            >
+              {post.data.title}
+            </a>
+            <span class="text-mut text-[15.5px]">{post.data.description}</span>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section
+    class="my-[clamp(24px,4vw,48px)] p-[clamp(28px,4vw,44px)] bg-card border border-line rounded-[10px] flex flex-wrap items-center justify-between gap-x-10 gap-y-5"
+  >
+    <div class="flex-[1_1_400px] min-w-0">
+      <h2 class="font-semibold text-[clamp(22px,2.6vw,28px)] leading-tight m-0">
+        ¿Necesitas ayuda con tu proyecto web?
       </h2>
-      <Stack />
+      <p class="mt-2 mb-0 text-mut">
+        Consultoría y desarrollo a medida desde Origen Modular.
+      </p>
     </div>
-  </div>
-
-  <!-- CTA Section -->
-  <div class="relative isolate">
-    <div class="mx-auto max-w-7xl px-6 lg:px-8 py-16 sm:py-24">
-      <div class="mx-auto max-w-2xl lg:max-w-4xl">
-        <div
-          class="relative overflow-hidden rounded-3xl bg-linear-to-r from-indigo-500 via-indigo-600 to-purple-500 dark:from-indigo-600 dark:via-indigo-700 dark:to-purple-600"
-        >
-          <div
-            class="absolute inset-0 bg-grid-white/10 mask-[linear-gradient(0deg,white,rgba(255,255,255,0.6))]"
-          >
-          </div>
-          <div class="relative px-8 py-16 md:px-12 md:py-20">
-            <figure>
-              <blockquote
-                class="text-center text-xl font-semibold leading-8 text-white sm:text-2xl sm:leading-9"
-              >
-                <p class="mb-8">
-                  ¿Buscas ayuda profesional para tu proyecto web?
-                </p>
-                <p>
-                  Trabajo los proyectos de consultoría y desarrollo desde <strong
-                    class="font-bold">Origen Modular</strong
-                  >.
-                </p>
-              </blockquote>
-              <div
-                class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
-              >
-                <a
-                  href="https://origenmodular.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-base font-semibold text-indigo-600 shadow-xs hover:bg-indigo-50 transition-colors duration-300"
-                >
-                  Ir a Origen Modular
-                  <svg
-                    class="w-5 h-5"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                    ></path>
-                  </svg>
-                </a>
-                <a
-                  href="mailto:fran@franmoreno.com"
-                  class="inline-flex items-center gap-2 rounded-full bg-indigo-400/20 backdrop-blur-xs px-8 py-4 text-base font-semibold text-white hover:bg-indigo-400/30 transition-colors duration-300"
-                >
-                  Escríbeme
-                  <svg
-                    class="w-5 h-5"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                    ></path>
-                  </svg>
-                </a>
-              </div>
-            </figure>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+    <Button href="https://origenmodular.com">origenmodular.com</Button>
+  </section>
 </Layout>
