@@ -16,7 +16,7 @@ const isCover = heroImage.includes('/blog/covers/')
 {
   isCover ? (
     <>
-      <img src={light} alt={alt} width={width} height={height} loading={loading} decoding="async" class:list={[className, 'dark:hidden']} />
+      <img src={light} alt={alt} width={width} height={height} loading={loading} decoding="async" class:list={[className, 'block dark:hidden']} />
       <img src={heroImage} alt={alt} width={width} height={height} loading={loading} decoding="async" class:list={[className, 'hidden dark:block']} />
     </>
   ) : (
