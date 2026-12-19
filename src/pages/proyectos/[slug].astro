@@ -1,0 +1,198 @@
+---
+import { Image } from 'astro:assets'
+import { render } from 'astro:content'
+import Layout from '../../layouts/Layout.astro'
+import Button from '../../components/ui/Button.astro'
+import PageTitle from '../../components/ui/PageTitle.astro'
+import SectionTitle from '../../components/ui/SectionTitle.astro'
+import TerminalCard from '../../components/ui/TerminalCard.astro'
+import { getCaseStudies } from '../../lib/projects'
+
+export async function getStaticPaths() {
+  const caseStudies = await getCaseStudies()
+  return caseStudies.map((entry) => ({
+    params: { slug: entry.id.replace(/\.md$/, '') },
+    props: { entry, others: caseStudies.filter((p) => p.id !== entry.id) }
+  }))
+}
+
+const { entry, others } = Astro.props
+const { data } = entry
+const slug = entry.id.replace(/\.md$/, '')
+const { Content } = await render(entry)
+const hasBody = Boolean(entry.body?.trim())
+
+const STATUS: Record<string, string> = {
+  produccion: 'en producción',
+  'en-desarrollo': 'en desarrollo',
+  'uso-propio': 'uso propio'
+}
+
+const FICHA_LABELS: [keyof NonNullable<typeof data.ficha>, string][] = [
+  ['tipo', 'tipo'],
+  ['enUsoEn', 'en uso en'],
+  ['arquitectura', 'arquitectura'],
+  ['stack', 'stack'],
+  ['papel', 'mi papel']
+]
+const fichaRows = FICHA_LABELS.map(([key, label]) => ({
+  label,
+  value: data.ficha?.[key]
+})).filter((r) => r.value)
+
+const moreProjects = others.slice(0, 3)
+---
+
+<Layout
+  title={`${data.name} · caso de estudio | Fran Moreno`}
+  description={data.tagline}
+>
+  <section
+    class="flex flex-wrap items-end gap-x-16 gap-y-10 pt-[clamp(32px,5vw,64px)] pb-[clamp(32px,4vw,48px)]"
+  >
+    <div class="flex-[1_1_460px] min-w-0">
+      <p class="font-mono text-sm text-mut mb-5">
+        <a href="/proyectos" class="py-2.5 hover:text-acc">~/proyectos</a> / {slug}
+      </p>
+      <p class="font-mono text-sm mb-3">
+        <span class="text-ok">●</span>{' '}{STATUS[data.status]}
+      </p>
+      <PageTitle>{data.name}</PageTitle>
+      <p
+        class="mt-5 mb-0 text-[clamp(18px,1.9vw,22px)] leading-normal text-mut max-w-[44ch]"
+      >
+        {data.tagline}
+      </p>
+      {
+        data.url && (
+          <Button href={data.url} class="mt-7">
+            {data.urlLabel ?? data.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+          </Button>
+        )
+      }
+    </div>
+    {
+      fichaRows.length > 0 && (
+        <TerminalCard
+          filename="ficha.md"
+          class="flex-[1_1_380px] min-w-0"
+        >
+          {fichaRows.map((row) => (
+            <div class="flex flex-wrap gap-x-4 gap-y-0.5">
+              <span class="basis-[110px] shrink-0 text-mut">{row.label}</span>
+              <span class="flex-[1_1_200px] min-w-0">{row.value}</span>
+            </div>
+          ))}
+        </TerminalCard>
+      )
+    }
+  </section>
+
+  {
+    data.cover && (
+      <Image
+        src={data.cover}
+        alt={data.coverAlt ?? `Captura de ${data.name}`}
+        widths={[640, 960, 1200, 1600]}
+        sizes="(min-width: 1296px) 1200px, 100vw"
+        loading="eager"
+        class="w-full h-auto rounded-[10px] border border-line"
+      />
+    )
+  }
+
+  {
+    data.highlights && data.highlights.length > 0 && (
+      <ul class="list-none p-0 grid grid-cols-1 min-[860px]:grid-cols-3 gap-5 mt-5 mb-10">
+        {data.highlights.map((h, i) => (
+          <li class="p-6 bg-card border border-line rounded-[10px]">
+            <span class="block font-mono text-[13.5px] text-acc">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <span class="block mt-2.5 font-semibold text-lg leading-snug">
+              {h.title}
+            </span>
+            <span class="block mt-1.5 text-mut">{h.text}</span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  {
+    hasBody && (
+      <div class="case-body">
+        <Content />
+      </div>
+    )
+  }
+
+  {
+    moreProjects.length > 0 && (
+      <section class="mt-10">
+        <SectionTitle title="más proyectos" />
+        <div class="grid grid-cols-1 min-[860px]:grid-cols-3 gap-5">
+          {moreProjects.map((p) => (
+            <a
+              href={`/proyectos/${p.id.replace(/\.md$/, '')}`}
+              class="flex flex-col gap-2 py-[22px] px-6 bg-card border border-line rounded-[10px] hover:border-acc"
+            >
+              <span class="font-mono font-bold text-[17px] text-ink">
+                {p.data.name} →
+              </span>
+              <span class="text-mut">{p.data.tagline}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )
+  }
+</Layout>
+
+<style is:global>
+  .case-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 2rem;
+  }
+  .case-body > h2 {
+    font-family: var(--font-mono);
+    font-size: 20px;
+    margin: 0;
+    padding: 2rem 0 0.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .case-body > h2::before {
+    content: '## ';
+    color: var(--acc);
+  }
+  .case-body > :not(h2) {
+    font-size: 18px;
+    line-height: 1.7;
+    max-width: 68ch;
+    margin: 0 0 1rem;
+  }
+  .case-body > ul,
+  .case-body > ol {
+    padding-left: 1.25rem;
+  }
+  .case-body a {
+    color: var(--acc);
+    text-decoration: underline;
+  }
+  @media (min-width: 860px) {
+    .case-body {
+      grid-template-columns: 240px minmax(0, 1fr);
+    }
+    .case-body > h2 {
+      grid-column: 1;
+      padding-bottom: 2rem;
+    }
+    .case-body > :not(h2) {
+      grid-column: 2;
+    }
+    .case-body > :not(h2):first-of-type {
+      padding-top: 2rem;
+    }
+  }
+</style>
