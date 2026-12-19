@@ -74,7 +74,7 @@ const rows = projects.map((p) => {
         rows.map(({ project: p, href, external }) => {
           const content = (
             <>
-              <span class="font-mono font-bold text-base text-ink min-[860px]:flex-[0_0_190px]">
+              <span class="font-mono font-bold text-base text-ink">
                 {p.data.name}
                 {p.data.featured && (
                   <span class="ml-1.5 font-medium text-xs text-acc border border-acc rounded px-1.5 py-px">
@@ -82,13 +82,13 @@ const rows = projects.map((p) => {
                   </span>
                 )}
               </span>
-              <span class="flex-[1_1_320px] min-w-0 text-mut">
+              <span class="min-w-0 text-mut">
                 {p.data.tagline}
               </span>
-              <span class="hidden min-[860px]:block font-mono flex-[0_0_180px] text-[13.5px] text-mut">
-                {p.data.stack.join(' · ')}
+              <span class="hidden min-[860px]:block font-mono text-[13.5px] text-mut">
+                {p.data.stack.slice(0, 3).join(' · ')}
               </span>
-              <span class="font-mono flex-none text-[13.5px] text-ink">
+              <span class="font-mono text-[13.5px] text-ink min-[860px]:text-right">
                 {p.data.url && p.data.urlLabel
                   ? `${p.data.urlLabel} ↗`
                   : 'uso propio'}
@@ -96,7 +96,7 @@ const rows = projects.map((p) => {
             </>
           )
           const cls =
-            'flex flex-wrap items-baseline gap-x-6 gap-y-1 px-5 py-[18px] border-t border-line first:border-t-0'
+            'grid grid-cols-1 gap-y-1 min-[860px]:grid-cols-[190px_minmax(0,1fr)_200px_190px] min-[860px]:items-baseline min-[860px]:gap-x-8 px-5 py-[18px] border-t border-line first:border-t-0'
           return href ? (
             <a
               href={href}
