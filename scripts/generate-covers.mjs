@@ -44,6 +44,10 @@ const items = [
     [['n', 'react ....... [ ]'], ['n', 'tailwind .... [ ]'], ['n', 'jamstack .... [ ]'], ['o', '→ 2021.todo']]],
   ['reloj-de-torneo-poker-tiempo-real-floorman', 'floorman clock --nivel 7', 'Un reloj de torneo que todos ven igual', ['Floorman', 'Tiempo real', 'Arquitectura'],
     [['n', 'fin de nivel .. 21:40:00'], ['n', 'ahora ......... 21:27:26'], ['o', '✓ quedan 12:34'], ['e', '✗ ya no hay tick']]],
+  ['rediseno-mi-web-con-ia-en-una-manana', 'git log --oneline --merges', 'He rediseñado mi web con IA en una mañana', ['IA', 'Astro', 'Diseño'],
+    [['o', '✓ T01 tokens y fuentes'], ['o', '✓ T04..T10 páginas (x7)'], ['e', '↻ home: rehacer tabla'], ['o', '✓ 19 PRs fusionados']]],
+  ['rls-supabase-errores-saas-reales', 'psql -c "DELETE FROM expenses"', 'RLS en Supabase: los errores de dos SaaS reales', ['Supabase', 'Seguridad', 'PostgreSQL'],
+    [['n', 'DELETE 0'], ['e', '✗ 0 filas afectadas'], ['n', 'política: sin DELETE'], ['o', '✓ test de aislamiento']]],
   ['workers-ai-cloudflare-evaluacion-arquitectura', 'ai.run("@cf/llama")', 'Workers AI: compite por un sitio en tu arquitectura', ['Workers AI', 'Arquitectura'],
     [['n', 'modelo ..... edge'], ['n', 'latencia ... baja'], ['o', '✓ cabe en la arq.'], ['e', '? no reemplaza a OpenAI']]]
 ]
