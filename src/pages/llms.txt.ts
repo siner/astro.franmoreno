@@ -36,8 +36,6 @@ Idioma principal del contenido: español (es-ES)
 
 - [Inicio](${SITE}/): presentación, proyectos destacados, stack y contacto.
 - [Blog](${SITE}/blog): artículos sobre desarrollo web, frameworks, despliegue y experiencias.
-- [Servicios](${SITE}/servicios): página informativa que redirige a Origen Modular, donde se ofrecen los servicios.
-- [Productos](${SITE}/productos): productos digitales (kits GTD, plantillas, etc.).
 - [CV](${SITE}/cv): trayectoria profesional.
 - [RSS](${SITE}/rss.xml): feed de artículos.
 
