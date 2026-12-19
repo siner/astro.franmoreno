@@ -3,7 +3,7 @@ title: Web development technologies I want to learn in 2021
 description: Here is a list of web technologies and languages I want to learn in 2021
 author: Fran Moreno
 pubDate: '2021-03-07T09:31:15.378Z'
-heroImage: '/blog/web-development-technologies-learn-2021.jpg'
+heroImage: '/blog/covers/web-development-technologies-learn-2021-oscuro.jpg'
 heroAlt: 'Web development technologies I want to learn in 2021'
 tags: ['Aprendizaje', 'Desarrollo Web', 'React', 'Tailwind']
 draft: false

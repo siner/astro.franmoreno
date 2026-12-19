@@ -3,7 +3,7 @@ title: Objetivos personales y profesionales para 2023
 description: Cómo uso GTD como mi sistema de gestión de tareas para establecer objetivos y tener una mejor visión de lo que quiero hacer en mi vida.
 author: Fran Moreno
 pubDate: '2022-12-17T09:30:42.113Z'
-heroImage: '/blog/objetivos-personales-y-profesionales-2023.jpg'
+heroImage: '/blog/covers/objetivos-personales-y-profesionales-2023-oscuro.jpg'
 heroAlt: 'Objetivos personales y profesionales para 2023'
 tags: ['Objetivos', 'GTD', 'Productividad']
 draft: false

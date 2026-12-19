@@ -3,7 +3,7 @@ title: Comenzando con los Custom Post Types en WordPress
 description: Comenzando con los Custom Post Types en WordPress
 author: Fran Moreno
 pubDate: '2019-02-15T09:29:33.628Z'
-heroImage: '/blog/wordpress.jpg'
+heroImage: '/blog/covers/comenzando-custom-post-types-wordpress-oscuro.jpg'
 heroAlt: 'WordPress'
 tags: ['WordPress', 'Custom Post Types', 'PHP', 'Desarrollo Web', 'CMS']
 draft: false

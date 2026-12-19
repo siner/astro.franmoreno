@@ -2,7 +2,7 @@
 title: 'Mi Flujo GTD Semanal como Desarrollador: Herramientas y Rutinas para Mantener a Raya Proyectos Personales y Profesionales'
 pubDate: '2025-04-19T00:00:00.000Z'
 author: 'Fran Moreno'
-heroImage: '/blog/gtd-workflow-developer.jpg'
+heroImage: '/blog/covers/flujo-gtd-semanal-desarrollador-oscuro.jpg'
 heroAlt: 'GTD Workflow Developer'
 description: 'Descubre cómo implemento GTD (Getting Things Done) en mi rutina semanal como desarrollador para mantener el control de proyectos personales y profesionales, reducir el estrés y aumentar la productividad.'
 tags: ['GTD', 'Productividad', 'Organización', 'Todoist', 'Notion']

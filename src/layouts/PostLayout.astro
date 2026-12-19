@@ -1,6 +1,7 @@
 ---
 import Layout from './Layout.astro'
 import Comments from '../components/Comments.astro'
+import Cover from '../components/blog/Cover.astro'
 import Tag from '../components/ui/Tag.astro'
 
 import '../styles/globals.css'
@@ -89,6 +90,14 @@ const breadcrumbLd = {
           )
         }
       </div>
+
+      {
+        heroImage && (
+          <div class="mt-9 overflow-hidden rounded-[10px] border border-line bg-card">
+            <Cover heroImage={heroImage} alt={title} loading="eager" class="block h-auto w-full" />
+          </div>
+        )
+      }
 
       <div
         class="mt-9 flex flex-col gap-8 min-[860px]:flex-row min-[860px]:items-start min-[860px]:gap-16"

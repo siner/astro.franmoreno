@@ -3,7 +3,7 @@ title: Moss.sh, your virtual sysadmin
 description: Moss.sh, your virtual sysadmin
 author: Fran Moreno
 pubDate: '2020-01-11T09:30:13.997Z'
-heroImage: '/blog/moss-your-virtual-sysadmin.jpg'
+heroImage: '/blog/covers/moss-your-virtual-sysadmin-oscuro.jpg'
 heroAlt: 'Moss.sh'
 tags:
   ['SysAdmin', 'Hosting', 'DevOps', 'PHP', 'WordPress', 'Laravel', 'Despliegue']

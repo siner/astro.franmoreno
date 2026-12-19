@@ -2,7 +2,7 @@
 title: 'Desplegando una App Next.js (App Router) con Server Actions en Cloudflare Pages (Funciones Incluidas)'
 description: 'Tutorial completo para desplegar aplicaciones Next.js con App Router y Server Actions en Cloudflare Pages, aprovechando las funciones serverless.'
 author: 'Fran Moreno'
-heroImage: '/blog/nextjs-cloudflare-deployment.jpg'
+heroImage: '/blog/covers/desplegando-nextjs-app-router-server-actions-cloudflare-pages-oscuro.jpg'
 heroAlt: 'Next.js + Cloudflare Pages Deployment'
 pubDate: '2025-10-03'
 tags:

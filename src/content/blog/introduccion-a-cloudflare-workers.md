@@ -2,7 +2,7 @@
 title: Introducción a Cloudflare Workers
 pubDate: '2024-05-15T14:12:53.895Z'
 author: 'Fran Moreno'
-heroImage: '/blog/cloudflare_workers.jpg'
+heroImage: '/blog/covers/introduccion-a-cloudflare-workers-oscuro.jpg'
 heroAlt: 'Cloudflare Workers'
 description: Descubre cómo empezar a usar Cloudflare Workers. Aprende sobre sus beneficios, casos de uso y cómo mejorar el rendimiento de tus proyectos
 tags: ['Cloudflare', 'Serverless', 'JavaScript', 'Rendimiento']

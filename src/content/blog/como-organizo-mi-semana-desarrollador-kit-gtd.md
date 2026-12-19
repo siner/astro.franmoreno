@@ -2,7 +2,7 @@
 title: 'Cómo organizo mi semana como desarrollador (y por qué he creado un kit descargable para ayudarte)'
 pubDate: '2025-06-11T18:30:00.000Z'
 author: 'Fran Moreno'
-heroImage: '/blog/organizacion-semanal-desarrollador.jpg'
+heroImage: '/blog/covers/como-organizo-mi-semana-desarrollador-kit-gtd-oscuro.jpg'
 heroAlt: 'Desarrollador organizando su semana con GTD'
 description: 'Descubre cómo organizo mi semana como desarrollador usando GTD y una revisión semanal constante. Incluye un kit descargable con todo mi sistema para que puedas aplicarlo desde ya.'
 tags: ['GTD', 'Productividad', 'Organización', 'Todoist', 'Notion']

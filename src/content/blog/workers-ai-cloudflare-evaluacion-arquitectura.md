@@ -2,7 +2,7 @@
 title: 'Workers AI no compite con OpenAI: compite por un sitio en tu arquitectura'
 description: 'Evaluación a fondo de Cloudflare Workers AI en 2026: catálogo, ecosistema, pricing y cuándo encaja en tu stack frente a OpenAI o Anthropic. Con casos reales de mis proyectos.'
 author: 'Fran Moreno'
-heroImage: '/blog/workers-ai-cloudflare-evaluacion-arquitectura.jpg'
+heroImage: '/blog/covers/workers-ai-cloudflare-evaluacion-arquitectura-oscuro.jpg'
 heroAlt: 'Cloudflare Workers AI'
 pubDate: '2026-04-29'
 tags:
