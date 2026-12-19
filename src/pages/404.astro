@@ -1,37 +1,43 @@
 ---
 import Layout from '../layouts/Layout.astro'
-import { Image } from 'astro:assets'
-import notFoundImage from '../assets/notfound.jpg'
+import PageTitle from '../components/ui/PageTitle.astro'
+import Button from '../components/ui/Button.astro'
+import PostList from '../components/blog/PostList.astro'
+import SectionTitle from '../components/ui/SectionTitle.astro'
+import { getPublishedPosts } from '../lib/posts'
+
+const latest = (await getPublishedPosts()).slice(0, 5)
 ---
 
 <Layout
-  title="404 - Not Found - Fran Moreno - Desarrollador Web"
-  description="404 - Not Found"
+  title="404 - Página no encontrada - Fran Moreno"
+  description="La página que buscas no existe"
 >
-  <div class="md:flex items-center container mx-auto gap-10">
-    <div class="md:w-1/2 mx-auto mt-10 justify-center text-center text-lg">
-      <h1 class="text-4xl font-bold mb-5">Página no encontrada</h1>
-      <Image
-        src={notFoundImage}
-        alt="Página no encontrada"
-        widths={[480, 800, 1200]}
-        sizes="(max-width: 768px) 100vw, 600px"
-        format="webp"
-        quality={80}
-        loading="eager"
-      />
-
-      <div class="flex mt-4 justify-center">
-        <a
-          class="px-4 py-2 border-gray-300 border-2 rounded-md font-bold hover:bg-gray-600 hover:border-gray-600 hover:text-[#f5f5f5] dark:hover:bg-[#f5f5f5] dark:hover:text-[#333333]"
-          href="/"
-        >
-          <div class="flex gap-2">
-            <img src={'/svg/chrome.svg'} alt="Chrome" width="10" class="w-4" />
-            <span>Volver al inicio</span>
-          </div>
-        </a>
-      </div>
+  <section class="pt-[clamp(40px,6vw,72px)]">
+    <p class="font-mono text-[15px] text-mut mb-4 break-all">
+      <span class="text-ok">$</span> cd <span id="requested-path">ruta</span>
+    </p>
+    <p class="font-mono text-[15px] text-acc mb-3">
+      bash: cd: no such file or directory
+    </p>
+    <PageTitle>404</PageTitle>
+    <p class="mt-4 text-lg text-mut max-w-[58ch]">
+      Esta página no existe o se ha movido. Prueba con el inicio o echa un
+      vistazo a los últimos artículos.
+    </p>
+    <div class="flex flex-wrap gap-3 mt-7">
+      <Button href="/">Volver al inicio</Button>
+      <Button href="/blog" variant="secondary">Ver el blog</Button>
     </div>
-  </div>
+  </section>
+
+  <section class="mt-14 pb-8">
+    <SectionTitle title="últimos artículos" />
+    <PostList posts={latest} grouped={false} />
+  </section>
+
+  <script is:inline>
+    document.getElementById('requested-path').textContent =
+      location.pathname || '/'
+  </script>
 </Layout>

@@ -1,95 +1,44 @@
 ---
-import { getCollection } from 'astro:content'
 import Layout from '../../layouts/Layout.astro'
-import Post from '../../components/post.astro'
-import Breadcrumbs from '../../components/Breadcrumbs.astro'
+import PromptLine from '../../components/ui/PromptLine.astro'
+import PageTitle from '../../components/ui/PageTitle.astro'
+import PostList from '../../components/blog/PostList.astro'
+import TagChips from '../../components/blog/TagChips.astro'
+import { getPublishedPosts, topTags } from '../../lib/posts'
 
 export async function getStaticPaths() {
-  const allPosts = await getCollection('blog')
-
+  const allPosts = await getPublishedPosts()
   const uniqueTags = [...new Set(allPosts.map((post) => post.data.tags).flat())]
 
-  return uniqueTags.map((tag) => {
-    const filteredPosts = allPosts.filter((post) =>
-      post.data.tags.includes(tag)
-    )
-    return {
-      params: { tag },
-      props: { posts: filteredPosts }
+  return uniqueTags.map((tag) => ({
+    params: { tag },
+    props: {
+      posts: allPosts.filter((post) => post.data.tags.includes(tag)),
+      chips: topTags(allPosts, 8).map((t) => t.tag)
     }
-  })
+  }))
 }
 
 const { tag } = Astro.params
-const { posts } = Astro.props
-
-// Ordenar posts por fecha de publicación descendente
-posts.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+const { posts, chips } = Astro.props
+const tags = chips.includes(tag) ? chips : [...chips, tag]
 ---
 
 <Layout
   title={`Artículos etiquetados con: "${tag}"`}
   description={`Listado de artículos del blog etiquetados con ${tag}`}
 >
-  <section class="relative overflow-hidden py-16 sm:py-24">
-    <div class="absolute inset-0 -z-10">
-      <div
-        class="absolute inset-0 bg-linear-to-br from-indigo-50 via-white to-amber-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 opacity-90"
-      >
-      </div>
-      <div
-        class="absolute inset-y-0 right-1/2 -left-72 -z-10 overflow-hidden rounded-r-[40px] bg-gray-50 dark:bg-gray-800/50 ring-1 ring-indigo-500/10 md:right-2/3"
-      >
-      </div>
-    </div>
-
-    <div class="mx-auto max-w-7xl px-6 lg:px-8">
-      <div class="mx-auto max-w-2xl lg:max-w-none">
-        <Breadcrumbs
-          items={[
-            { name: 'Inicio', url: '/' },
-            { name: 'Blog', url: '/blog' },
-            { name: tag }
-          ]}
-        />
-        <h1
-          class="text-4xl font-bold tracking-tight sm:text-5xl bg-linear-to-r from-gray-900 via-gray-800 to-gray-700 dark:from-white dark:via-gray-200 dark:to-gray-300 bg-clip-text text-transparent"
-        >
-          {tag}
-        </h1>
-        <p
-          class="mt-6 text-lg leading-8 text-gray-800 dark:text-gray-200 max-w-2xl"
-        >
-          Mostrando artículos etiquetados con "{tag}". Explora contenido
-          relacionado con este tema.
-        </p>
-      </div>
-    </div>
+  <section class="pt-[clamp(40px,6vw,72px)]">
+    <PromptLine command={`ls blog/ | grep #${tag}`} />
+    <PageTitle>#{tag}</PageTitle>
+    <p class="mt-4 text-lg text-mut max-w-[58ch]">
+      {`${posts.length} ${posts.length === 1 ? 'artículo' : 'artículos'} etiquetados con #${tag}. `}
+      <a href="/blog" class="font-mono text-acc hover:underline">ver todos</a>
+    </p>
+    <TagChips tags={tags} active={tag} />
   </section>
 
-  <section class="mx-auto max-w-7xl px-6 lg:px-8 -mt-12 mb-16">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-      {
-        posts.map((post) => (
-          <Post
-            url={`/blog/${post.id.replace(/\.md$/, '')}`}
-            heroImage={post.data.heroImage}
-            heroAlt={post.data.altImage}
-            title={post.data.title}
-            date={post.data.pubDate}
-            tags={post.data.tags}
-          />
-        ))
-      }
-    </div>
-    {
-      posts.length === 0 && (
-        <div class="text-center py-12">
-          <p class="text-gray-600 dark:text-gray-400">
-            No se encontraron artículos con esta etiqueta.
-          </p>
-        </div>
-      )
-    }
+  <section class="pb-8">
+    <PostList posts={posts} />
   </section>
 </Layout>

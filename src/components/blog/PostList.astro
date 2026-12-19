@@ -1,0 +1,65 @@
+---
+import { groupByYear, tagUrl, type Post } from '../../lib/posts'
+
+interface Props {
+  posts: Post[]
+  /** Si es false, no se muestran cabeceras de año (p. ej. en la 404). */
+  grouped?: boolean
+}
+const { posts, grouped = true } = Astro.props
+
+const months = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
+const shortDate = (d: Date) =>
+  `${String(d.getUTCDate()).padStart(2, '0')} ${months[d.getUTCMonth()]}`
+const slugOf = (post: Post) => post.id.replace(/\.(md|mdx)$/, '')
+
+const groups = grouped
+  ? groupByYear(posts)
+  : [{ year: 0, posts }]
+---
+
+<div>
+  {
+    groups.map((group) => (
+      <div class="flex flex-wrap gap-x-8 gap-y-3 mt-9">
+        {grouped && (
+          <div class="font-mono basis-[120px] shrink-0">
+            <span class="block font-bold text-[22px]">{group.year}</span>
+            <span class="text-[13.5px] text-mut">
+              {group.posts.length}{' '}
+              {group.posts.length === 1 ? 'artículo' : 'artículos'}
+            </span>
+          </div>
+        )}
+        <ul class="list-none m-0 p-0 flex-[1_1_520px] min-w-0 bg-card border border-line rounded-[10px] overflow-hidden">
+          {group.posts.map((post) => (
+            <li class="flex flex-wrap gap-x-6 gap-y-1 items-baseline px-5 py-4 border-t border-line first:border-t-0 relative">
+              <time
+                datetime={post.data.pubDate.toISOString()}
+                class="font-mono basis-16 shrink-0 text-[13.5px] text-mut"
+              >
+                {shortDate(post.data.pubDate)}
+              </time>
+              <a
+                href={`/blog/${slugOf(post)}`}
+                class="flex-[1_1_380px] min-w-0 font-semibold text-[17px] leading-[1.35] text-ink hover:text-acc after:absolute after:inset-0"
+              >
+                {post.data.title}
+              </a>
+              <span class="font-mono text-[13.5px] relative">
+                {post.data.tags.slice(0, 3).map((tag, i) => (
+                  <>
+                    {i > 0 && ' '}
+                    <a href={tagUrl(tag)} class="text-acc hover:underline">
+                      #{tag}
+                    </a>
+                  </>
+                ))}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</div>
