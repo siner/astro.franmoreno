@@ -1,0 +1,168 @@
+/* Prosa de los artículos (dirección B "Consola"). Se usa con la clase .prose-b */
+.prose-b {
+  max-width: 68ch;
+  min-width: 0;
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.prose-b > :first-child {
+  margin-top: 0;
+}
+
+.prose-b p {
+  margin: 0 0 22px;
+}
+
+.prose-b h2 {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: clamp(22px, 2.4vw, 26px);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin: 44px 0 16px;
+  scroll-margin-top: 24px;
+}
+
+.prose-b h2::before {
+  content: '## ';
+  color: var(--acc);
+}
+
+.prose-b h3 {
+  font-weight: 600;
+  font-size: 21px;
+  line-height: 1.3;
+  margin: 32px 0 12px;
+  scroll-margin-top: 24px;
+}
+
+.prose-b h4 {
+  font-weight: 600;
+  font-size: 18px;
+  margin: 24px 0 10px;
+}
+
+.prose-b a {
+  color: var(--acc);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose-b a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.prose-b strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.prose-b ul,
+.prose-b ol {
+  margin: 0 0 22px;
+  padding-left: 1.5em;
+}
+
+.prose-b ul {
+  list-style: disc;
+}
+
+.prose-b ol {
+  list-style: decimal;
+}
+
+.prose-b li {
+  margin: 6px 0;
+}
+
+.prose-b li::marker {
+  color: var(--acc);
+}
+
+.prose-b code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+.prose-b :not(pre) > code {
+  padding: 2px 6px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+
+.prose-b pre {
+  margin: 0 0 22px;
+  padding: 18px 20px;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  overflow-x: auto;
+}
+
+.prose-b pre code {
+  font-size: inherit;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+.prose-b blockquote {
+  margin: 28px 0;
+  padding: 4px 0 4px 20px;
+  border-left: 3px solid var(--acc);
+  font-size: 20px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.prose-b blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.prose-b img,
+.prose-b video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 28px 0;
+  border-radius: 10px;
+}
+
+.prose-b hr {
+  margin: 40px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.prose-b table {
+  display: block;
+  width: 100%;
+  margin: 0 0 22px;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.prose-b th,
+.prose-b td {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose-b th {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  background: var(--card);
+}
