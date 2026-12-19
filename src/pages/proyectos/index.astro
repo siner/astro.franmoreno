@@ -1,0 +1,146 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import PromptLine from '../../components/ui/PromptLine.astro'
+import PageTitle from '../../components/ui/PageTitle.astro'
+import SectionTitle from '../../components/ui/SectionTitle.astro'
+import {
+  getCaseStudies,
+  getOtherProjects,
+  getClientWork
+} from '../../lib/projects'
+
+const caseStudies = await getCaseStudies()
+const featured = caseStudies.find((p) => p.data.featured)
+const rest = caseStudies.filter((p) => p !== featured)
+const others = await getOtherProjects()
+const clients = await getClientWork()
+
+const statusLabel: Record<string, string> = {
+  produccion: 'en producción',
+  'en-desarrollo': 'en desarrollo',
+  'uso-propio': 'uso propio'
+}
+const host = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '')
+---
+
+<Layout
+  title="Proyectos - Fran Moreno"
+  description="Productos propios, herramientas para trabajar mejor y trabajo para clientes. Los destacados tienen su caso de estudio."
+>
+  <section class="pt-[clamp(40px,6vw,72px)] pb-[clamp(28px,4vw,44px)]">
+    <PromptLine command="ls proyectos/" />
+    <PageTitle>proyectos</PageTitle>
+    <p class="mt-4 mb-0 text-lg text-mut max-w-[60ch]">
+      Productos propios, herramientas que me hago para trabajar mejor y algún
+      trabajo para clientes. Los destacados tienen su caso de estudio.
+    </p>
+  </section>
+
+  <section>
+    <SectionTitle title="destacados" />
+    {
+      featured && (
+        <a
+          href={`/proyectos/${featured.id}`}
+          class="flex flex-wrap items-center gap-x-12 gap-y-6 p-[clamp(24px,4vw,40px)] bg-card border border-line rounded-[10px] mb-5 hover:text-ink"
+        >
+          <span class="flex-[1_1_400px] min-w-0">
+            <span class="block font-mono text-[13.5px]">
+              <span class="text-ok">●</span>{' '}
+              {statusLabel[featured.data.status]} · {featured.data.kind}
+            </span>
+            <span class="block mt-2.5 font-mono font-bold text-[clamp(32px,4.4vw,48px)] tracking-[-0.03em] leading-[1.05] text-ink">
+              {featured.data.name}
+            </span>
+            <span class="block mt-3 text-lg text-mut max-w-[54ch]">
+              {featured.data.tagline}
+            </span>
+          </span>
+          <span class="inline-flex items-center min-h-12 px-[22px] rounded-md bg-btn text-btn-ink font-mono font-bold text-[15px]">
+            caso de estudio →
+          </span>
+        </a>
+      )
+    }
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] gap-5">
+      {
+        rest.map((p) => (
+          <a
+            href={`/proyectos/${p.id}`}
+            class="flex flex-col gap-2.5 p-6 bg-card border border-line rounded-[10px] hover:text-ink hover:border-acc"
+          >
+            <span class="font-mono text-[13.5px] text-mut">{p.data.kind}</span>
+            <span class="font-mono font-bold text-2xl tracking-[-0.02em] text-ink">
+              {p.data.name}
+            </span>
+            <span class="text-mut">{p.data.tagline}</span>
+            <span class="flex flex-wrap justify-between gap-x-4 gap-y-1.5 mt-auto pt-3 font-mono text-[13.5px]">
+              <span class="text-mut">{p.data.stack.join(' · ')}</span>
+              <span class="text-acc">caso de estudio →</span>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  {
+    others.length > 0 && (
+      <section class="pt-[clamp(40px,6vw,64px)]">
+        <SectionTitle title="otros proyectos" />
+        <div class="bg-card border border-line rounded-[10px] overflow-hidden">
+          {others.map((p) => (
+            <a
+              href={p.data.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex flex-wrap items-baseline gap-x-6 gap-y-1 px-5 py-4 min-h-11 border-t border-line first:border-t-0"
+            >
+              <span class="flex-[0_0_190px] font-mono font-bold text-base text-ink">
+                {p.data.name}
+              </span>
+              <span class="flex-[1_1_320px] min-w-0 text-mut">
+                {p.data.tagline}
+              </span>
+              {p.data.url && (
+                <span class="font-mono text-[13.5px] text-ink">
+                  {p.data.urlLabel ?? host(p.data.url)} ↗
+                </span>
+              )}
+            </a>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    clients.length > 0 && (
+      <section class="pt-[clamp(32px,5vw,48px)]">
+        <SectionTitle title="para clientes" />
+        <div class="bg-card border border-line rounded-[10px] overflow-hidden">
+          {clients.map((p) => (
+            <a
+              href={p.data.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex flex-wrap items-baseline gap-x-6 gap-y-1 px-5 py-4 min-h-11 border-t border-line first:border-t-0"
+            >
+              <span class="flex-[0_0_190px] font-mono font-bold text-base text-ink">
+                {p.data.name}
+              </span>
+              <span class="flex-[1_1_320px] min-w-0 text-mut">
+                {p.data.tagline}
+              </span>
+              {p.data.url && (
+                <span class="font-mono text-[13.5px] text-ink">
+                  {p.data.urlLabel ?? host(p.data.url)} ↗
+                </span>
+              )}
+            </a>
+          ))}
+        </div>
+      </section>
+    )
+  }
+</Layout>
