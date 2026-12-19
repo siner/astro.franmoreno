@@ -1,0 +1,26 @@
+---
+interface Props {
+  filename: string
+  class?: string
+}
+const { filename, class: className } = Astro.props
+---
+
+<div
+  class:list={[
+    'font-mono bg-card border border-line rounded-[10px] text-[14.5px] overflow-hidden',
+    className
+  ]}
+>
+  <div
+    class="flex items-center gap-2 px-4 py-3 border-b border-line text-mut"
+  >
+    <span class="size-2.5 rounded-full bg-line"></span>
+    <span class="size-2.5 rounded-full bg-line"></span>
+    <span class="size-2.5 rounded-full bg-line"></span>
+    <span class="ml-2">{filename}</span>
+  </div>
+  <div class="p-5 flex flex-col gap-2.5">
+    <slot />
+  </div>
+</div>

@@ -101,7 +101,6 @@ const fullTitle = isArticle ? `${title} | ${siteName}` : title
 
 import Header from '../components/header.astro'
 import Footer from '../components/footer.astro'
-import { ClientRouter } from 'astro:transitions'
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url'
 import monoLatin from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url'
 
@@ -109,7 +108,7 @@ import '../styles/globals.css'
 ---
 
 <!doctype html>
-<html lang="es" transition:animate="none">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -121,7 +120,17 @@ import '../styles/globals.css'
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content={author} />
-    <meta name="theme-color" content="#4f46e5" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1622" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      try {
+        const theme =
+          localStorage.getItem('theme') ||
+          (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        document.documentElement.classList.toggle('dark', theme === 'dark')
+      } catch (e) {}
+    </script>
     <link rel="canonical" href={canonicalURL} />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
@@ -189,29 +198,14 @@ import '../styles/globals.css'
       data-website-id="c3fe7795-f77a-4e15-a054-32e7394ecce3"></script>
     <link rel="preload" as="font" type="font/woff2" href={interLatin} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={monoLatin} crossorigin />
-    <ClientRouter />
   </head>
   <body class="min-h-screen">
-    <div class="relative">
+    <div class="mx-auto max-w-[1200px] px-[clamp(20px,5vw,48px)]">
       <Header />
-      <main
-        class="container mx-auto p-4 min-h-[calc(100vh-200px)]"
-        transition:animate="fade"
-      >
+      <main class="min-h-[calc(100vh-200px)]">
         <slot />
       </main>
       <Footer />
     </div>
-    <script is:inline>
-      try {
-        const theme =
-          localStorage.getItem('theme') ||
-          (matchMedia('(prefers-color-scheme: dark)').matches
-            ? 'dark'
-            : 'light')
-        document.documentElement.classList.toggle('dark', theme === 'dark')
-        localStorage.setItem('theme', theme)
-      } catch (e) {}
-    </script>
   </body>
 </html>
