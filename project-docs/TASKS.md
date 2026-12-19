@@ -18,8 +18,9 @@
 - [x] **Migrar CV a Astro:** Migrar CV desde repositorio NextJS independiente a /cv en esta web
 - [x] **Mejorar Estilos de Impresión CV:** Optimizar estilos @media print para generar PDFs profesionales
 
+- [x] **Rediseño "Consola":** nuevo sistema visual, /proyectos con casos de estudio, sobre mí, CV y limpieza final; fuera /productos y /servicios
+
 ## En Progreso
 
 ## Pendientes
 
-- [ ] **Sistema de Categorías:** Implementar filtrado por categorías en la página de productos

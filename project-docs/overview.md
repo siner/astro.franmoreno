@@ -2,7 +2,7 @@
 
 ## Visión General
 
-Este proyecto es un blog personal desarrollado con Astro, diseñado para compartir conocimientos, experiencias y reflexiones sobre desarrollo web, tecnología y crecimiento profesional.
+Web personal (franmoreno.com) desarrollada con Astro: proyectos con casos de estudio, blog, sobre mí y CV. Diseño "Consola" (JetBrains Mono + Inter, tema claro/oscuro).
 
 ## Objetivos Principales
 
@@ -11,7 +11,7 @@ Este proyecto es un blog personal desarrollado con Astro, diseñado para compart
 - Establecer una presencia online profesional
 - Contribuir a la comunidad de desarrollo
 - Publicar reflexiones personales y artículos de bienestar, como el nuevo post sobre jardinería y crecimiento personal
-- Mostrar proyectos propios y trabajo realizado (los servicios se ofrecen en origenmodular.com)
+- Mostrar proyectos propios (Floorman, ResGes, Atalaya, Torneos Poker Live, Home Hub…) con casos de estudio; los servicios se ofrecen en origenmodular.com
 
 ## Tecnologías Principales
 
