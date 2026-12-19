@@ -1,11 +1,49 @@
 @import 'tailwindcss';
 
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+
 @plugin '@tailwindcss/typography';
 
 @custom-variant dark (&:is(.dark *));
 
-@theme {
-  --color-orange: #ed8056;
+:root {
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --ink: #14263a;
+  --mut: #51606f;
+  --line: #d5dbe2;
+  --acc: #c2410c;
+  --ok: #1d6b45;
+  --btn: #14263a;
+  --btn-ink: #ffffff;
+}
+
+.dark {
+  --bg: #0b1622;
+  --card: #12202f;
+  --ink: #e8eef4;
+  --mut: #9fb0c1;
+  --line: #25384c;
+  --acc: #ff8f55;
+  --ok: #6fd3a0;
+  --btn: #ff8f55;
+  --btn-ink: #0b1622;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-mut: var(--mut);
+  --color-line: var(--line);
+  --color-acc: var(--acc);
+  --color-ok: var(--ok);
+  --color-btn: var(--btn);
+  --color-btn-ink: var(--btn-ink);
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --color-orange: var(--acc);
 }
 
 /*
@@ -22,7 +60,7 @@
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+    border-color: var(--line);
   }
 }
 
@@ -36,7 +74,7 @@
   }
 
   body {
-    @apply text-gray-900 dark:text-gray-200 leading-relaxed bg-gray-50 dark:bg-gray-900 transition-colors duration-200;
+    @apply bg-bg text-ink font-sans leading-relaxed transition-colors duration-200;
   }
 
   h1,
@@ -67,6 +105,26 @@
   a {
     @apply transition-colors duration-200;
   }
+
+  ::selection {
+    background-color: var(--acc);
+    color: var(--bg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--acc);
+    outline-offset: 2px;
+  }
+}
+
+/* Shiki con doble tema */
+.astro-code {
+  background-color: var(--card) !important;
+}
+
+.dark .astro-code,
+.dark .astro-code span {
+  color: var(--shiki-dark) !important;
 }
 
 .toggle-wrapper {

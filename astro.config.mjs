@@ -9,6 +9,11 @@ import sitemap from '@astrojs/sitemap'
 export default defineConfig({
   site: 'https://franmoreno.com/',
   integrations: [react(), mdx(), sitemap()],
+  markdown: {
+    shikiConfig: {
+      themes: { light: 'github-light', dark: 'github-dark' }
+    }
+  },
   vite: {
     plugins: [tailwindcss()]
   }
