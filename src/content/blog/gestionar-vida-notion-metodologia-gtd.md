@@ -3,7 +3,7 @@ title: Gestionar tu vida con Notion y la metodología GTD
 description: El sistema GTD tiene como objetivo liberar tu mente de tareas recurrentes que se pasean en bucle hasta que las haces
 author: Fran Moreno
 pubDate: '2022-12-14T09:29:53.866Z'
-heroImage: '/blog/gestionar-vida-notion-metodologia-gtd.jpg'
+heroImage: '/blog/covers/gestionar-vida-notion-metodologia-gtd-oscuro.jpg'
 heroAlt: 'Gestionar tu vida con Notion y la metodología GTD'
 tags: ['GTD', 'Notion', 'Productividad', 'Desarrollo Personal', 'Herramientas']
 draft: false

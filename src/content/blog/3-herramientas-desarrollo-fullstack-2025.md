@@ -2,7 +2,7 @@
 title: '3 herramientas que me están ayudando a ser más productivo como desarrollador'
 pubDate: '2025-04-17T00:00:00.000Z'
 author: 'Fran Moreno'
-heroImage: '/blog/herramientas-desarrollo-2025.jpg'
+heroImage: '/blog/covers/3-herramientas-desarrollo-fullstack-2025-oscuro.jpg'
 heroAlt: 'Herramientas de desarrollo'
 description: 'Next.js, Supabase y Cursor me están permitiendo trabajar más rápido, con menos fricción y mejor estructura. Aquí te cuento cómo las uso.'
 tags:

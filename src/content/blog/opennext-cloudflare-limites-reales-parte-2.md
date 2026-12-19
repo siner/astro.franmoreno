@@ -2,7 +2,7 @@
 title: 'OpenNext en Cloudflare: los límites reales que me he encontrado (Parte 2)'
 description: 'Segunda parte: cómo funciona de verdad la caché e ISR de OpenNext con R2, los bugs que te comen una tarde y cuándo es mejor no usar el adaptador.'
 author: 'Fran Moreno'
-heroImage: '/blog/opennext-cloudflare-limites-2.jpg'
+heroImage: '/blog/covers/opennext-cloudflare-limites-reales-parte-2-oscuro.jpg'
 heroAlt: 'Caché e ISR con OpenNext en Cloudflare Workers'
 pubDate: '2026-07-13'
 tags:

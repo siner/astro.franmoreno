@@ -3,7 +3,7 @@ title: 'De código a cultivo: cómo descubrí mi pasión por las plantas'
 description: 'Un desarrollador web descubre el placer de cuidar plantas y cómo esta nueva afición ha transformado su día a día.'
 pubDate: '2025-05-13T00:00:00.000Z'
 tags: ['Vida personal', 'Jardinería', 'Bienestar']
-heroImage: /blog/pasion-por-las-plantas.jpg
+heroImage: '/blog/covers/de-codigo-a-cultivo-oscuro.jpg'
 ---
 
 Durante años, mi día a día ha girado en torno al código, a los proyectos y a las pantallas. Soy desarrollador web y paso muchas horas frente al ordenador, saltando entre líneas de JavaScript, reuniones y revisiones. Pero hace poco, casi sin buscarlo, encontré un nuevo espacio de calma en un rincón inesperado: las plantas.

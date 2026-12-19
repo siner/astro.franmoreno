@@ -1,0 +1,25 @@
+---
+// Portada del artículo: misma imagen en versión clara y oscura (generadas con scripts/generate-covers.mjs).
+interface Props {
+  heroImage: string
+  alt?: string
+  class?: string
+  loading?: 'lazy' | 'eager'
+  width?: number
+  height?: number
+}
+const { heroImage, alt = '', class: className = '', loading = 'lazy', width = 1200, height = 630 } = Astro.props
+const light = heroImage.replace('-oscuro.jpg', '-claro.jpg')
+const isCover = heroImage.includes('/blog/covers/')
+---
+
+{
+  isCover ? (
+    <>
+      <img src={light} alt={alt} width={width} height={height} loading={loading} decoding="async" class:list={[className, 'dark:hidden']} />
+      <img src={heroImage} alt={alt} width={width} height={height} loading={loading} decoding="async" class:list={[className, 'hidden dark:block']} />
+    </>
+  ) : (
+    <img src={heroImage} alt={alt} width={width} height={height} loading={loading} decoding="async" class={className} />
+  )
+}

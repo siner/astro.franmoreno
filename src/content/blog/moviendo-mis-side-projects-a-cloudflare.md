@@ -3,7 +3,7 @@ title: Moviendo mis side projects a Cloudflare
 pubDate: '2024-05-13T09:24:48.463Z'
 author: 'Fran Moreno'
 description: Moviendo los proyectos en los que estoy trabajando de Vercel a Cloudflare Pages
-heroImage: '/blog/Screenshot_2022-01-27_at_10.png'
+heroImage: '/blog/covers/moviendo-mis-side-projects-a-cloudflare-oscuro.jpg'
 heroAlt: 'Cloudflare Pages'
 tags:
   [

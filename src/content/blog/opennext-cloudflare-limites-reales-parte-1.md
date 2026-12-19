@@ -2,7 +2,7 @@
 title: 'OpenNext en Cloudflare: los límites reales que me he encontrado (Parte 1)'
 description: 'Cloudflare ya recomienda Workers en lugar de Pages para Next.js. Te cuento el giro de plataforma y los límites reales de OpenNext que ningún tutorial menciona.'
 author: 'Fran Moreno'
-heroImage: '/blog/opennext-cloudflare-limites.jpg'
+heroImage: '/blog/covers/opennext-cloudflare-limites-reales-parte-1-oscuro.jpg'
 heroAlt: 'OpenNext y Next.js en Cloudflare Workers'
 pubDate: '2026-07-10'
 tags:

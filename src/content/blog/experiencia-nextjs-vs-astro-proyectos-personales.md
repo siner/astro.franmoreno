@@ -2,7 +2,7 @@
 title: 'Mi Experiencia Real: Cuándo elijo Next.js y cuándo Astro para mis proyectos personales'
 description: 'Análisis personal y criterios para decidir entre Next.js y Astro para proyectos personales en 2025, basado en experiencias reales con interactividad, contenido y DX.'
 author: 'Fran Moreno'
-heroImage: '/blog/experiencia-nextjs-vs-astro-proyectos-personales.jpg'
+heroImage: '/blog/covers/experiencia-nextjs-vs-astro-proyectos-personales-oscuro.jpg'
 heroAlt: 'Next.js vs Astro'
 pubDate: '2025-04-26'
 tags:

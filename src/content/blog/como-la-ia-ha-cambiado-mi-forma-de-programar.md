@@ -2,7 +2,7 @@
 title: 'Cómo la IA ha cambiado mi forma de programar (y las cosas que ya no hago como antes)'
 description: 'Después de más de 15 años programando, la IA ha cambiado mi día a día como desarrollador más que ninguna otra tecnología. Te cuento qué he dejado de hacer, qué hago distinto y qué sigo haciendo igual a propósito.'
 author: 'Fran Moreno'
-heroImage: '/blog/como-la-ia-ha-cambiado-mi-forma-de-programar.jpg'
+heroImage: '/blog/covers/como-la-ia-ha-cambiado-mi-forma-de-programar-oscuro.jpg'
 heroAlt: 'Desarrollador trabajando con asistentes de IA'
 pubDate: '2026-07-30'
 tags:
