@@ -1,0 +1,22 @@
+---
+interface Props {
+  title: string
+}
+const { title } = Astro.props
+---
+
+<div
+  class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 mb-5"
+>
+  <h2 class="font-mono font-bold text-[clamp(22px,2.6vw,28px)] mb-0">
+    <span class="text-acc">##</span>
+    {title}
+  </h2>
+  {
+    Astro.slots.has('default') && (
+      <div class="font-mono text-sm text-mut">
+        <slot />
+      </div>
+    )
+  }
+</div>
