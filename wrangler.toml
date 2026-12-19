@@ -10,4 +10,4 @@ watch_dir = "src"
 
 # Variables de entorno
 [vars]
-NODE_VERSION = "22.22.2"
+NODE_VERSION = "22.24.0"
