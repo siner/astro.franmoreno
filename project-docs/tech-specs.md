@@ -4,38 +4,37 @@
 
 ### Core
 
-- **Framework**: [Astro v5.1.9](https://astro.build)
+- **Framework**: [Astro 7](https://astro.build)
   - Framework web moderno enfocado en rendimiento y contenido estático
-  - Integración con React para componentes interactivos
+  - Sin islas de React: todo es Astro estático
   - Soporte para MDX para contenido enriquecido
 
 ### Estilos y UI
 
-- **CSS Framework**: Tailwind CSS (via @astrojs/tailwind v5.1.5)
-  - Plugin de tipografía (@tailwindcss/typography v0.5.8)
+- **CSS Framework**: Tailwind CSS 4 (`@tailwindcss/vite`, sin tailwind.config)
+  - Plugin de tipografía (@tailwindcss/typography)
   - Diseño responsive y mobile-first
   - Modo oscuro implementado
-  - Sistema de diseño consistente con variables CSS
+  - Tokens de color en `src/styles/globals.css` (`bg`, `card`, `ink`, `mut`, `line`, `acc`, `ok`, `btn`), tipografías JetBrains Mono e Inter autoalojadas
 
 ### Contenido y Data
 
-- **Formato de Contenido**: MDX (@astrojs/mdx v4.0.7)
-  - Markdown mejorado con componentes React
-  - Procesamiento de contenido con markdown-it v14.1.0
-  - Sanitización HTML (sanitize-html v2.8.0)
-- **RSS Feed**: @astrojs/rss v4.0.11
+- **Formato de Contenido**: Markdown/MDX (@astrojs/mdx)
+  - Colección `blog` y colección `projects` (casos de estudio)
+  - Procesamiento de contenido con markdown-it
+  - Sanitización HTML (sanitize-html)
+- **RSS Feed**: @astrojs/rss
 
 ### Desarrollo
 
-- **Lenguaje**: TypeScript v5.2.2
+- **Lenguaje**: TypeScript
 - **Herramientas de Desarrollo**:
-  - Prettier con soporte Astro (prettier-plugin-astro v0.14.0)
-  - ESLint con soporte para React Hooks
-  - Wrangler v3.0.0 para desarrollo con Cloudflare
+  - Prettier con soporte Astro (prettier-plugin-astro)
+  - Wrangler para desarrollo con Cloudflare
 
 ### Despliegue
 
-- **Plataforma**: Cloudflare Pages (@astrojs/cloudflare v12.2.1)
+- **Plataforma**: Cloudflare Pages (sitio estático, `wrangler.toml`)
   - Despliegue automático
   - Edge Functions
   - Caché global
@@ -52,7 +51,6 @@
 ### Componentes
 
 - Componentes Astro para UI estática
-- Componentes React para interactividad cuando sea necesario
 - Props tipadas y documentadas
 - Estilos con Tailwind, organizados por layout, componentes y utilidades
 
@@ -68,8 +66,9 @@
 ```
 src/
   ├── content/
-  │   └── blog/          # Posts del blog en MDX
-  ├── components/        # Componentes de Astro y React
+  │   ├── blog/          # Posts del blog
+  │   └── projects/      # Proyectos y casos de estudio
+  ├── components/        # Componentes Astro
   │   ├── ui/           # Componentes de interfaz reutilizables
   │   └── blog/         # Componentes específicos del blog
   ├── layouts/          # Plantillas de página
@@ -87,8 +86,7 @@ public/
 
 - Posts: `tema-descriptivo-YYYY.mdx`
 - Imágenes: `nombre-descriptivo.{webp|jpg}`
-- Componentes Astro: `ComponentName.astro`
-- Componentes React: `ComponentName.tsx`
+- Componentes Astro: `ComponentName.astro` (Header/footer en minúscula por herencia)
 
 ### Código
 

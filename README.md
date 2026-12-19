@@ -1,44 +1,40 @@
-# Welcome to [Astro](https://astro.build)
+# franmoreno.com
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
+Web personal de Fran Moreno: proyectos con casos de estudio, blog, sobre mí y CV. Astro 7, Tailwind CSS 4, MDX, desplegada como sitio estático en Cloudflare Pages.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## Estructura
 
 ```
-/
-├── public/
-│   └── favicon.ico
-├── src/
-│   ├── components/
-│   │   └── Layout.astro
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+├── components/
+│   ├── ui/        # piezas del sistema "Consola" (Button, PromptLine, SectionTitle, TerminalCard, Tag, PageTitle)
+│   ├── blog/      # PostList, TagChips
+│   └── header, footer, ThemeToggle, Comments
+├── content/
+│   ├── blog/      # artículos (Markdown/MDX)
+│   └── projects/  # proyectos y casos de estudio (un .md por proyecto)
+├── data/          # site.ts, resume.ts
+├── layouts/       # Layout.astro (meta, OG, JSON-LD)
+├── lib/           # posts.ts, projects.ts, format.ts
+├── pages/         # index, blog, blog/[slug], tags/[tag], proyectos, proyectos/[slug], sobre-mi, cv, 404, rss.xml, llms.txt
+└── styles/        # globals.css (tokens de color y tipografías)
+public/            # _headers, _redirects, site.webmanifest, imágenes del blog
+project-docs/      # documentación del proyecto
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+El diseño ("Consola"): JetBrains Mono + Inter autoalojadas, tokens `bg`, `card`, `ink`, `mut`, `line`, `acc`, `ok`, `btn` en claro y oscuro (clase `.dark` en `<html>`). Las redirecciones (`/productos` → `/proyectos`, `/servicios` → Origen Modular) están en `public/_redirects`.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components or layouts.
+## Comandos
 
-Any static assets, like images, can be placed in the `public/` directory.
+| Comando                   | Acción                                           |
+| :------------------------ | :----------------------------------------------- |
+| `pnpm install`            | Instala dependencias (Node ≥ 22)                 |
+| `pnpm dev`                | Servidor de desarrollo                           |
+| `pnpm build`              | Genera `./dist/`                                 |
+| `pnpm typecheck`          | `astro check`                                    |
+| `pnpm preview-cloudflare` | Sirve `./dist` con `wrangler pages dev`          |
 
-## 🧞 Commands
+## Contenido
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                | Action                                             |
-| :--------------------- | :------------------------------------------------- |
-| `npm install`          | Installs dependencies                              |
-| `npm run dev`          | Starts local dev server at `localhost:3000`        |
-| `npm run build`        | Build your production site to `./dist/`            |
-| `npm run preview`      | Preview your build locally, before deploying       |
-| `npm run astro ...`    | Run CLI commands like `astro add`, `astro preview` |
-| `npm run astro --help` | Get help using the Astro CLI                       |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- Artículo nuevo: `src/content/blog/<slug>.md` (schema en `src/content.config.ts`).
+- Proyecto nuevo: `src/content/projects/<slug>.md`. Con `caseStudy: true` genera `/proyectos/<slug>`. Ningún texto puede contener huecos entre corchetes (el build falla).

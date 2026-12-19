@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content'
 import type { APIRoute } from 'astro'
+import { getProjects } from '../lib/projects'
 
 const SITE = 'https://franmoreno.com'
 
@@ -15,6 +16,18 @@ export const GET: APIRoute = async () => {
     })
     .join('\n')
 
+  const projects = await getProjects()
+  const projectLine = (p: (typeof projects)[number]) => {
+    const href = p.data.caseStudy ? `${SITE}/proyectos/${p.id}` : p.data.url
+    const link = href ? `[${p.data.name}](${href})` : p.data.name
+    const ext = p.data.caseStudy && p.data.url ? ` Web: ${p.data.url}.` : ''
+    return `- ${link}: ${p.data.tagline}${ext}`
+  }
+  const own = projects.filter((p) => !p.data.client)
+  const clients = projects.filter((p) => p.data.client)
+  const projectLines = own.map(projectLine).join('\n')
+  const clientLines = clients.map(projectLine).join('\n')
+
   const body = `# Fran Moreno
 
 > Web personal y blog de Fran Moreno, ingeniero informático y desarrollador web frontend con más de 15 años de experiencia. Especializado en React, Next.js, Astro, TypeScript y el ecosistema Cloudflare. Podcaster en "Necesito un Arma".
@@ -27,27 +40,29 @@ Idioma principal del contenido: español (es-ES)
 
 - Ingeniero informático.
 - Más de 15 años desarrollando aplicaciones web; foco actual: Frontend con React (Astro y Next.js).
-- Proyecto principal actual: nib (https://mynib.dev), herramienta para convertir ideas dispersas en especificaciones (PRD.md) que ejecutan agentes de código.
-- Los servicios de consultoría, desarrollo y formación se ofrecen desde Origen Modular (https://origenmodular.com), no desde esta web. franmoreno.com es su web personal: blog, proyectos y CV.
+- Proyecto principal actual: Floorman (https://floorman.app), plataforma para gestionar torneos de poker en vivo que usan casinos y circuitos.
+- Los servicios de consultoría, desarrollo y formación se ofrecen desde Origen Modular (https://origenmodular.com), no desde esta web. franmoreno.com es su web personal: blog, proyectos, sobre mí y CV.
 - Stack habitual: React, Next.js, Astro, TypeScript, Tailwind CSS, Cloudflare (Pages, Workers, Workers AI, D1).
 - Otros intereses: poker (varios SaaS y herramientas del sector), productividad (GTD), formación a desarrolladores junior.
 
 ## Páginas principales
 
-- [Inicio](${SITE}/): presentación, proyectos destacados, stack y contacto.
+- [Inicio](${SITE}/): presentación, proyectos y últimos artículos.
+- [Proyectos](${SITE}/proyectos): proyectos propios con casos de estudio.
 - [Blog](${SITE}/blog): artículos sobre desarrollo web, frameworks, despliegue y experiencias.
+- [Sobre mí](${SITE}/sobre-mi): quién es y en qué trabaja.
 - [CV](${SITE}/cv): trayectoria profesional.
 - [RSS](${SITE}/rss.xml): feed de artículos.
 
-## Proyectos destacados
+## Proyectos
 
-- [nib](https://mynib.dev): su proyecto principal actual. Herramienta que convierte fotos de notas a mano, audios y textos sueltos en un PRD.md estructurado y sin ambigüedades, listo para que lo ejecuten agentes de código como Claude Code, Cursor o Codex. Flujo: intake → resumen con contradicciones señaladas → entrevista de huecos → especificación. Astro + Cloudflare.
-- [Torneos Poker Live](https://torneospokerlive.com): plataforma líder de información de torneos de poker en vivo en España. Next.js + Supabase.
-- [PokerReads](https://pokerreads.app): MicroSaaS mobile-first para tomar notas de rivales en poker en vivo, con integración de IA. Next.js + Cloudflare.
-- [Mi Bankroll](https://mibankroll.com): SaaS de gestión de banca para jugadores de poker. Next.js.
-- [ResGes](https://resges.es): SaaS de gestión de gastos y rentabilidad para hostelería, con IA. Next.js.
-- [Origen Modular](https://origenmodular.com): su empresa de consultoría y desarrollo web.
-- [Sozpic](https://www.sozpic.com): empresa de desarrollo web que cofundó (2011-2021).
+${projectLines}
+
+Trabajo para clientes:
+
+${clientLines}
+
+Otras empresas: [Origen Modular](https://origenmodular.com) (consultoría y desarrollo web) y [Sozpic](https://www.sozpic.com), que cofundó (2011-2021).
 
 ## Artículos del blog
 

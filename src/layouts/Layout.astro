@@ -57,15 +57,7 @@ const websiteSchema = {
   name: 'Fran Moreno',
   description: 'Web personal y blog de Fran Moreno, desarrollador web frontend.',
   inLanguage: 'es-ES',
-  publisher: { '@id': `${siteOrigin}/#person` },
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: {
-      '@type': 'EntryPoint',
-      urlTemplate: `${siteOrigin}/blog?q={search_term_string}`
-    },
-    'query-input': 'required name=search_term_string'
-  }
+  publisher: { '@id': `${siteOrigin}/#person` }
 }
 
 const articleSchema = isArticle
