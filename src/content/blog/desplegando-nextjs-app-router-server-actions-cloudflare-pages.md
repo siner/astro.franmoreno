@@ -29,7 +29,7 @@ En este tutorial te muestro paso a paso cómo desplegar una aplicación Next.js 
 
 > **💡 Repositorio Demo**: Puedes acceder al código completo de este tutorial en GitHub: [nextjs-cloudflare-demo](https://github.com/siner/nextjs-cloudflare-demo). El repositorio incluye toda la configuración y código necesario para seguir el tutorial.
 
-> **🚀 ¿Quieres saltarte la configuración?** Si prefieres empezar directamente con un proyecto listo para producción —con autenticación (Better Auth), base de datos (Drizzle + Supabase), CI/CD con GitHub Actions y deploy automático en Cloudflare Pages— echa un vistazo al [**Next.js + Cloudflare Pages Starter Kit**](/productos/#productos). De cero a desplegado en ~30 minutos.
+> **🚀 ¿Quieres saltarte la configuración?** Si prefieres empezar directamente con un proyecto listo para producción —con autenticación (Better Auth), base de datos (Drizzle + Supabase), CI/CD con GitHub Actions y deploy automático en Cloudflare Pages— echa un vistazo al [**Next.js + Cloudflare Pages Starter Kit**](https://fransiner.gumroad.com/l/nextjs-cloudflare-starter-auth-database-edge-deploy). De cero a desplegado en ~30 minutos.
 
 
 
