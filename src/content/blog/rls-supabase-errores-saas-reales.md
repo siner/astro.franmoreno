@@ -1,6 +1,6 @@
 ---
 title: 'RLS en Supabase: los errores que me han pasado en dos SaaS reales'
-description: 'Row Level Security promete que cada usuario vea solo lo suyo, pero falla en silencio. Te cuento los fallos reales que he tenido en ResGes y MiBankroll: DELETE que no borra, roles que ya no existen y la service role.'
+description: 'Row Level Security promete que cada usuario vea solo lo suyo, pero falla en silencio. Te cuento los fallos reales que he tenido en ResGes y MiBankroll: DELETE que no borra, roles que ya no existen, la service role y una lectura abierta que nadie notó.'
 author: 'Fran Moreno'
 heroImage: '/blog/covers/rls-supabase-errores-saas-reales-oscuro.jpg'
 heroAlt: 'Políticas de Row Level Security de Supabase'
@@ -82,6 +82,18 @@ La suplantación de usuarios para soporte lo complica más: cuando un administra
 
 Otra sorpresa: tener RLS no significa que tu aplicación esté a salvo de los accesos indebidos a objetos. Tuve un caso con las URLs firmadas de Storage: la función comprobaba la pertenencia de una forma distinta al listado, y dejaba fuera a administradores, suplantación y miembros. La rehíce para usar **exactamente la misma lógica de acceso** que el listado y añadí un test con el caso "este archivo no pertenece a este gasto".
 
+## Error 6: la política que lo dejaba todo abierto (y por qué nadie lo notó)
+
+Este es el más serio, y el que más me ha enseñado. Revisando ResGes con calma descubrí que varias tablas con datos de clientes tenían una política de lectura con `USING (true)`, abierta a cualquiera, y que el rol anónimo tenía permisos sobre ellas. Con la clave pública de Supabase, que va en el código del navegador, se podía leer todo.
+
+Lo curioso es **por qué existía y por qué nadie lo notó**. Esa política no estaba en ninguna migración: alguien (yo, en algún momento) la creó a mano desde el panel de Supabase. Y la aplicación funcionaba perfectamente, porque las políticas "buenas" solo cubrían al dueño del negocio, así que **los miembros invitados leían los datos gracias a esa política abierta**, no porque hubiera una regla para ellos. La app filtraba por negocio en el servidor y todo parecía correcto. El "funciona" tapaba el agujero.
+
+El arreglo fue quitar las políticas abiertas y los permisos del rol anónimo, y escribir lecturas explícitas para el dueño y para los miembros. Después lo comprobé en la base con un miembro simulado: ve solo lo suyo, y el rol anónimo recibe un `permission denied`.
+
+Y tuvo un efecto colateral instructivo. Al cerrar la lectura abierta, descubrí que tres rutas de la aplicación **solo funcionaban al suplantar a un usuario porque esa política dejaba ver todo**. Usaban el cliente normal con un identificador que no era el de la sesión, y RLS no sabe quién eres "de verdad" en ese caso. Hay que decidir explícitamente, ruta por ruta, si va con la sesión o con el cliente de servicio y filtros propios. Ahora hay un único punto de entrada para obtener el cliente.
+
+La lección, en una frase: **si tus miembros dependen de una política abierta, tu modelo de acceso real vive en una excepción, no en tus reglas**.
+
 ## Lo que me faltaba: tests de aislamiento
 
 Aquí viene la parte incómoda. Hoy no tengo tests automáticos de las políticas en ninguno de los dos proyectos. Tengo tests de la lógica de permisos de la aplicación, con Supabase simulado, y eso no prueba nada de lo que hace Postgres. Los fallos 1 y 2 los encontraron los usuarios en producción.
@@ -90,7 +102,10 @@ Si empezara hoy, lo primero sería un test de CI con dos usuarios y dos negocios
 
 ## Lo que haría distinto hoy
 
-- **Todo el esquema y las políticas en migraciones desde el día uno**, incluido el esquema base. En ResGes parte del esquema original solo existe en la base de datos.
+- **Nunca crear políticas ni permisos a mano en el panel.** Todo en migraciones, incluido el esquema base, y que el CI compare las políticas reales con las del repo.
+- **Una regla de CI contra `USING (true)`** en tablas con datos de clientes, y revisar qué puede ver el rol anónimo en cada PR.
+- **Escribir primero la política del miembro y después la del dueño.** Si los miembros dependen de una política abierta, algo va mal.
+- **Decidir pronto cómo se suplanta a un usuario**, con un único punto de entrada para obtener el cliente.
 - **Una función helper única** para el acceso por negocio y rol, con `SECURITY DEFINER` y `search_path` fijo.
 - **`(select auth.uid())` en las políticas**, para que Postgres evalúe la función una vez por consulta y no por fila, y medir con `EXPLAIN` sobre datos reales.
 - **Revisar los avisos de seguridad de Supabase** (`get_advisors`) en cada despliegue.
