@@ -1,0 +1,30 @@
+---
+import { tagUrl } from '../../lib/posts'
+
+interface Props {
+  tags: string[]
+  /** Etiqueta activa; si no hay, está activo "todos". */
+  active?: string
+}
+const { tags, active } = Astro.props
+
+const base =
+  'font-mono inline-flex items-center min-h-11 px-3.5 rounded-md border text-sm'
+const on = 'border-ink bg-btn text-btn-ink hover:text-btn-ink'
+const off = 'border-line bg-card text-ink'
+---
+
+<div class="flex flex-wrap gap-2 mt-7">
+  <a href="/blog" class:list={[base, active ? off : on]}>todos</a>
+  {
+    tags.map((tag) => (
+      <a
+        href={tagUrl(tag)}
+        class:list={[base, tag === active ? on : off]}
+        aria-current={tag === active ? 'page' : undefined}
+      >
+        #{tag}
+      </a>
+    ))
+  }
+</div>
