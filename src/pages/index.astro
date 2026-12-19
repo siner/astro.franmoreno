@@ -6,6 +6,7 @@ import SectionTitle from '../components/ui/SectionTitle.astro'
 import Button from '../components/ui/Button.astro'
 import TerminalCard from '../components/ui/TerminalCard.astro'
 import Tag from '../components/ui/Tag.astro'
+import Cover from '../components/blog/Cover.astro'
 import { getProjects } from '../lib/projects'
 import { getPublishedPosts } from '../lib/posts'
 import { isoDate } from '../lib/format'
@@ -124,6 +125,12 @@ const rows = projects.map((p) => {
       {
         posts.map((post) => (
           <article class="relative flex flex-col gap-3 p-6 bg-card border border-line rounded-[10px]">
+            <Cover
+              heroImage={post.data.heroImage}
+              class="h-auto w-full rounded-md border border-line"
+              width={600}
+              height={315}
+            />
             <div class="flex flex-wrap gap-x-2 font-mono text-[13.5px] text-mut min-w-0">
               <span>{isoDate(post.data.pubDate)}</span>
               {post.data.tags.slice(0, 2).map((tag) => (
