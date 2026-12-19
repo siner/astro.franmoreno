@@ -94,9 +94,22 @@ Y tuvo un efecto colateral instructivo. Al cerrar la lectura abierta, descubrí 
 
 La lección, en una frase: **si tus miembros dependen de una política abierta, tu modelo de acceso real vive en una excepción, no en tus reglas**.
 
+## Error 7: RLS filtra filas, no columnas
+
+En MiBankroll el modelo es el más simple posible (un propietario por fila), y aun así una auditoría de las migraciones me sacó los colores. Cosas que estaban mal y ya están corregidas:
+
+- **La tabla de perfiles se podía leer entera**, con datos que no tenían por qué ser públicos. RLS decide qué *filas* ves, no qué *columnas*, así que "solo datos básicos" no existe si la política deja pasar la fila.
+- **El usuario podía modificar su propia fila**, y con ella campos que solo debería tocar el servidor, como el rol o el plan. Lo mismo pasaba con las tablas de suscripción y uso: eran escribibles desde el cliente.
+- **Varias políticas de UPDATE no tenían `WITH CHECK`**, con lo que se comprobaba qué fila podías tocar, pero no en qué la podías convertir.
+- **Había funciones `SECURITY DEFINER` que recibían un identificador de usuario** y no comprobaban que fuera el tuyo.
+
+Lo corregí todo en una migración: lecturas más estrechas, `WITH CHECK` donde faltaba, `search_path` fijo en las funciones y un **trigger que protege las columnas sensibles** para que un cliente no las pueda cambiar aunque la política le deje actualizar la fila. Las políticas ahora usan `(select auth.uid())`, y añadí los índices por `user_id` que faltaban. Hay un detalle que me hizo gracia: parte de esto no lo pude comprobar contra producción desde las migraciones, así que la auditoría debe hacerse también sobre `pg_policies` y no solo sobre el repositorio.
+
+La lección: **las políticas protegen filas; para proteger columnas necesitas un trigger, permisos por columna o mover esos datos a otra tabla**.
+
 ## Lo que me faltaba: tests de aislamiento
 
-Aquí viene la parte incómoda. Hoy no tengo tests automáticos de las políticas en ninguno de los dos proyectos. Tengo tests de la lógica de permisos de la aplicación, con Supabase simulado, y eso no prueba nada de lo que hace Postgres. Los fallos 1 y 2 los encontraron los usuarios en producción.
+Aquí viene la parte incómoda. Hoy no tengo tests automáticos de las políticas en ninguno de los dos proyectos (está apuntado como tarea pendiente en los dos). Tengo tests de la lógica de permisos de la aplicación, con Supabase simulado, y eso no prueba nada de lo que hace Postgres. Los fallos 1 y 2 los encontraron los usuarios en producción.
 
 Si empezara hoy, lo primero sería un test de CI con dos usuarios y dos negocios, que ejecute las mismas consultas con la sesión de cada uno y compruebe que **A no ve nada de B**. Y otro que falle si una tabla de `public` no tiene RLS o no tiene políticas.
 
@@ -106,6 +119,7 @@ Si empezara hoy, lo primero sería un test de CI con dos usuarios y dos negocios
 - **Una regla de CI contra `USING (true)`** en tablas con datos de clientes, y revisar qué puede ver el rol anónimo en cada PR.
 - **Escribir primero la política del miembro y después la del dueño.** Si los miembros dependen de una política abierta, algo va mal.
 - **Decidir pronto cómo se suplanta a un usuario**, con un único punto de entrada para obtener el cliente.
+- **Separar los datos públicos de los privados del perfil** y proteger las columnas sensibles desde el principio.
 - **Una función helper única** para el acceso por negocio y rol, con `SECURITY DEFINER` y `search_path` fijo.
 - **`(select auth.uid())` en las políticas**, para que Postgres evalúe la función una vez por consulta y no por fila, y medir con `EXPLAIN` sobre datos reales.
 - **Revisar los avisos de seguridad de Supabase** (`get_advisors`) en cada despliegue.
