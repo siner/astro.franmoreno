@@ -42,6 +42,8 @@ const items = [
     [['n', 'cache ...... HIT'], ['e', 'isr ........ STALE'], ['n', 'revalidate: 60'], ['o', '✓ regenerado']]],
   ['web-development-technologies-learn-2021', 'npm i react tailwind', 'Web technologies I want to learn in 2021', ['Aprendizaje', 'React', 'Tailwind'],
     [['n', 'react ....... [ ]'], ['n', 'tailwind .... [ ]'], ['n', 'jamstack .... [ ]'], ['o', '→ 2021.todo']]],
+  ['reloj-de-torneo-poker-tiempo-real-floorman', 'floorman clock --nivel 7', 'Un reloj de torneo que todos ven igual', ['Floorman', 'Tiempo real', 'Arquitectura'],
+    [['n', 'fin de nivel .. 21:40:00'], ['n', 'ahora ......... 21:27:26'], ['o', '✓ quedan 12:34'], ['e', '✗ ya no hay tick']]],
   ['workers-ai-cloudflare-evaluacion-arquitectura', 'ai.run("@cf/llama")', 'Workers AI: compite por un sitio en tu arquitectura', ['Workers AI', 'Arquitectura'],
     [['n', 'modelo ..... edge'], ['n', 'latencia ... baja'], ['o', '✓ cabe en la arq.'], ['e', '? no reemplaza a OpenAI']]]
 ]
