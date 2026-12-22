@@ -22,7 +22,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.2",
     "prettier-plugin-astro": "^1.1.2",
-    "typescript": "^6.0.3",
+    "typescript": "^7.0.0",
     "wrangler": "^4.176.0"
   },
   "dependencies": {
