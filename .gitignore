@@ -26,3 +26,6 @@ pnpm-debug.log*
 .astro
 
 .cursor
+
+# estado local de Wrangler
+.wrangler/

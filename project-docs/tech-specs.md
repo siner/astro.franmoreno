@@ -7,7 +7,6 @@
 - **Framework**: [Astro 7](https://astro.build)
   - Framework web moderno enfocado en rendimiento y contenido estático
   - Sin islas de React: todo es Astro estático
-  - Soporte para MDX para contenido enriquecido
 
 ### Estilos y UI
 
@@ -19,10 +18,9 @@
 
 ### Contenido y Data
 
-- **Formato de Contenido**: Markdown/MDX (@astrojs/mdx)
+- **Formato de Contenido**: Markdown (las colecciones solo cargan `.md`; `@astrojs/mdx` está instalado, sin uso)
   - Colección `blog` y colección `projects` (casos de estudio)
-  - Procesamiento de contenido con markdown-it
-  - Sanitización HTML (sanitize-html)
+  - El RSS convierte el contenido con markdown-it y lo sanea con sanitize-html
 - **RSS Feed**: @astrojs/rss
 
 ### Desarrollo
@@ -34,10 +32,11 @@
 
 ### Despliegue
 
-- **Plataforma**: Cloudflare Pages (sitio estático, `wrangler.toml`)
-  - Despliegue automático
-  - Edge Functions
-  - Caché global
+- **Plataforma**: Cloudflare Pages (sitio estático, sin Functions)
+  - Despliegue automático desde `main` y preview por rama
+  - Build `pnpm run build`, salida `dist` (panel de Cloudflare)
+  - Versión de Node en `.nvmrc` / `.node-version`
+  - Cabeceras de caché y redirecciones en `public/_headers` y `public/_redirects`
 
 ## Estándares de Codificación
 
@@ -56,7 +55,7 @@
 
 ### Contenido
 
-- Markdown/MDX para contenido de blog
+- Markdown (`.md`) para contenido de blog
 - Frontmatter para metadata
 - Imágenes optimizadas para web
 - Rutas de archivos consistentes
@@ -84,7 +83,7 @@ public/
 
 ### Archivos
 
-- Posts: `tema-descriptivo-YYYY.mdx`
+- Posts: `tema-descriptivo.md`
 - Imágenes: `nombre-descriptivo.{webp|jpg}`
 - Componentes Astro: `ComponentName.astro` (Header/footer en minúscula por herencia)
 
