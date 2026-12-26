@@ -4,7 +4,11 @@ import PostLayout from '../../layouts/PostLayout.astro'
 import { getPublishedPosts } from '../../lib/posts'
 
 export async function getStaticPaths() {
-  const blogEntries = await getCollection('blog')
+  // Los borradores solo tienen página en desarrollo (`pnpm dev`)
+  const blogEntries = await getCollection(
+    'blog',
+    ({ data }) => import.meta.env.DEV || !data.draft
+  )
   return blogEntries.map((entry) => ({
     params: { slug: entry.id.replace(/\.md$/, '') },
     props: { entry }
