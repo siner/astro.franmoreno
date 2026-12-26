@@ -3,11 +3,9 @@ import sanitizeHtml from 'sanitize-html'
 import MarkdownIt from 'markdown-it'
 const parser = new MarkdownIt()
 
-import { getCollection } from 'astro:content'
+import { getPublishedPosts } from '../lib/posts'
 
-const posts = await getCollection('blog')
-
-posts.sort((a, b) => Date.parse(b.data.pubDate) - Date.parse(a.data.pubDate))
+const posts = await getPublishedPosts()
 
 export const GET = () =>
   rss({
