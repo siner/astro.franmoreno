@@ -19,6 +19,7 @@ const chip = 'border border-line rounded px-2 py-0.5'
 
 <Layout title={title} description={description}>
   <section
+    data-track-location="cv-hero"
     class="flex flex-wrap items-end justify-between gap-x-16 gap-y-7 pt-[clamp(40px,6vw,72px)] pb-[clamp(32px,5vw,48px)]"
   >
     <div class="flex-[1_1_520px] min-w-0">
@@ -39,6 +40,7 @@ const chip = 'border border-line rounded px-2 py-0.5'
     <button
       type="button"
       data-print-hidden
+      data-cv-download
       onclick="window.print()"
       class="font-mono inline-flex items-center min-h-12 px-[22px] rounded-md text-[15px] bg-btn text-btn-ink font-bold hover:opacity-90 cursor-pointer"
       aria-label="Descargar CV en PDF"

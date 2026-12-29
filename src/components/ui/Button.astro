@@ -1,15 +1,17 @@
 ---
 interface Props {
+  'data-cta'?: string
   href: string
   variant?: 'primary' | 'secondary'
   class?: string
 }
-const { href, variant = 'primary', class: className } = Astro.props
+const { href, variant = 'primary', class: className, ...rest } = Astro.props
 const external = /^https?:\/\//.test(href)
 ---
 
 <a
   href={href}
+  {...rest}
   target={external ? '_blank' : undefined}
   rel={external ? 'noopener noreferrer' : undefined}
   class:list={[

@@ -88,7 +88,7 @@ const email = RESUME_DATA.contact.email
     </TerminalCard>
   </section>
 
-  <section class="py-[clamp(24px,4vw,40px)]">
+  <section data-track-location="sobre-mi-fuera" class="py-[clamp(24px,4vw,40px)]">
     <SectionTitle title="fuera del código" />
     <div class="grid gap-5 grid-cols-[repeat(auto-fit,minmax(min(100%,250px),1fr))]">
       {
@@ -116,6 +116,7 @@ const email = RESUME_DATA.contact.email
   </section>
 
   <section
+    data-track-location="sobre-mi-contacto"
     class="mt-[clamp(24px,4vw,40px)] p-[clamp(28px,4vw,44px)] bg-card border border-line rounded-[10px] flex flex-wrap items-center justify-between gap-x-10 gap-y-5"
   >
     <div class="flex-[1_1_360px] min-w-0">
@@ -126,7 +127,7 @@ const email = RESUME_DATA.contact.email
     </div>
     <div class="flex flex-wrap gap-3">
       <Button href={`mailto:${email}`}>escríbeme</Button>
-      <Button href="/cv" variant="secondary">ver cv →</Button>
+      <Button href="/cv" variant="secondary" data-cta="ver-cv">ver cv →</Button>
     </div>
   </section>
 </Layout>
