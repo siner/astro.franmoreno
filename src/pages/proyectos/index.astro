@@ -42,6 +42,8 @@ const host = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '')
       featured && (
         <a
           href={`/proyectos/${featured.id}`}
+          data-cta="caso-destacado"
+          data-track-location="proyectos-destacado"
           class="flex flex-wrap items-center gap-x-12 gap-y-6 p-[clamp(24px,4vw,40px)] bg-card border border-line rounded-[10px] mb-5 hover:text-ink"
         >
           <span class="flex-[1_1_400px] min-w-0">
@@ -86,7 +88,7 @@ const host = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '')
 
   {
     others.length > 0 && (
-      <section class="pt-[clamp(40px,6vw,64px)]">
+      <section data-track-location="proyectos-otros" class="pt-[clamp(40px,6vw,64px)]">
         <SectionTitle title="otros proyectos" />
         <div class="bg-card border border-line rounded-[10px] overflow-hidden">
           {others.map((p) => (
@@ -116,7 +118,7 @@ const host = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '')
 
   {
     clients.length > 0 && (
-      <section class="pt-[clamp(32px,5vw,48px)]">
+      <section data-track-location="proyectos-clientes" class="pt-[clamp(32px,5vw,48px)]">
         <SectionTitle title="para clientes" />
         <div class="bg-card border border-line rounded-[10px] overflow-hidden">
           {clients.map((p) => (

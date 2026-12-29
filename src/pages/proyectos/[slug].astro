@@ -48,6 +48,7 @@ const moreProjects = others.slice(0, 3)
   description={data.tagline}
 >
   <section
+    data-track-location="caso-hero"
     class="flex flex-wrap items-end gap-x-16 gap-y-10 pt-[clamp(32px,5vw,64px)] pb-[clamp(32px,4vw,48px)]"
   >
     <div class="flex-[1_1_460px] min-w-0">
@@ -121,7 +122,7 @@ const moreProjects = others.slice(0, 3)
 
   {
     hasBody && (
-      <div class="case-body">
+      <div class="case-body" data-track-location="caso-texto">
         <Content />
       </div>
     )

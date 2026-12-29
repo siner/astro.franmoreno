@@ -35,6 +35,7 @@ const rows = projects.map((p) => {
   description="Soy Fran Moreno, ingeniero informático y desarrollador web frontend con más de 15 años de experiencia. Especializado en React, Next.js, Astro y Cloudflare. Blog, proyectos y CV."
 >
   <section
+    data-track-location="home-hero"
     class="flex flex-wrap items-center gap-x-16 gap-y-10 py-[clamp(48px,8vw,104px)]"
   >
     <div class="flex-[1_1_460px] min-w-0">
@@ -48,7 +49,7 @@ const rows = projects.map((p) => {
         sobre lo que aprendo.
       </p>
       <div class="flex flex-wrap gap-3 mt-8">
-        <Button href="#proyectos">ver proyectos</Button>
+        <Button href="#proyectos" data-cta="ver-proyectos">ver proyectos</Button>
         <Button href="mailto:fran@franmoreno.com" variant="secondary"
           >contactar</Button
         >
@@ -68,7 +69,7 @@ const rows = projects.map((p) => {
     </TerminalCard>
   </section>
 
-  <section id="proyectos" class="py-[clamp(32px,5vw,56px)]">
+  <section id="proyectos" data-track-location="home-proyectos" class="py-[clamp(32px,5vw,56px)]">
     <SectionTitle title="proyectos">{rows.length} en marcha</SectionTitle>
     <div class="bg-card border border-line rounded-[10px] overflow-hidden">
       {
@@ -115,9 +116,9 @@ const rows = projects.map((p) => {
     </div>
   </section>
 
-  <section id="articulos" class="py-[clamp(32px,5vw,56px)]">
+  <section id="articulos" data-track-location="home-blog" class="py-[clamp(32px,5vw,56px)]">
     <SectionTitle title="blog">
-      <a href="/blog" class="inline-block py-2.5">ver todos →</a>
+      <a href="/blog" data-cta="ver-blog" class="inline-block py-2.5">ver todos →</a>
     </SectionTitle>
     <div
       class="grid gap-5 grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))]"
@@ -153,6 +154,7 @@ const rows = projects.map((p) => {
   </section>
 
   <section
+    data-track-location="home-consultoria"
     class="my-[clamp(24px,4vw,48px)] p-[clamp(28px,4vw,44px)] bg-card border border-line rounded-[10px] flex flex-wrap items-center justify-between gap-x-10 gap-y-5"
   >
     <div class="flex-[1_1_400px] min-w-0">

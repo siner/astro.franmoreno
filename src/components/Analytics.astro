@@ -1,0 +1,53 @@
+---
+// Analítica con Umami (autoalojado). Sin cookies, replays ni mapas de calor.
+// Eventos (uno por clic): contact_click, cv_download, outbound_click y cta_click.
+// Marcado: data-cta="etiqueta" en botones principales y data-track-location="zona"
+// en el contenedor. Los enlaces a otras webs y los mailto se miden solos.
+// Ver project-docs/analytics.md
+---
+
+<script
+  is:inline
+  defer
+  src="https://umami.franmoreno.com/script.js"
+  data-website-id="c3fe7795-f77a-4e15-a054-32e7394ecce3"
+  data-domains="franmoreno.com,www.franmoreno.com"
+  data-performance="true"></script>
+
+<script>
+  type Data = Record<string, string>
+  const umami = () =>
+    (window as { umami?: { track: (name: string, data: Data) => void } }).umami
+
+  function onClick(event: MouseEvent) {
+    // En auxclick solo cuenta el botón central (abrir en pestaña nueva)
+    if (event.type === 'auxclick' && event.button !== 1) return
+    const el = (event.target as Element).closest<HTMLElement>(
+      'a[href], [data-cta], [data-cv-download]'
+    )
+    if (!el) return
+
+    const location =
+      el.closest<HTMLElement>('[data-track-location]')?.dataset.trackLocation ??
+      (el.closest('header') ? 'header' : el.closest('footer') ? 'footer' : 'content')
+    const link = el instanceof HTMLAnchorElement ? el : null
+
+    if (el.hasAttribute('data-cv-download')) {
+      umami()?.track('cv_download', { location })
+    } else if (link?.protocol === 'mailto:') {
+      // Nunca se envía la dirección de correo
+      umami()?.track('contact_click', { location, method: 'email' })
+    } else if (
+      link?.protocol.startsWith('http') &&
+      link.hostname !== window.location.hostname
+    ) {
+      // Sin query ni hash, para no arrastrar datos en la URL
+      umami()?.track('outbound_click', { url: link.origin + link.pathname, location })
+    } else if (el.dataset.cta) {
+      umami()?.track('cta_click', { location, label: el.dataset.cta })
+    }
+  }
+
+  document.addEventListener('click', onClick)
+  document.addEventListener('auxclick', onClick)
+</script>

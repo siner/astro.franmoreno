@@ -93,6 +93,7 @@ const fullTitle = isArticle ? `${title} | ${siteName}` : title
 
 import Header from '../components/header.astro'
 import Footer from '../components/footer.astro'
+import Analytics from '../components/Analytics.astro'
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url'
 import monoLatin from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url'
 
@@ -183,11 +184,7 @@ import '../styles/globals.css'
       set:html={JSON.stringify(jsonLd)}
     />
 
-    <script
-      is:inline
-      async
-      src="https://umami.franmoreno.com/script.js"
-      data-website-id="c3fe7795-f77a-4e15-a054-32e7394ecce3"></script>
+    <Analytics />
     <link rel="preload" as="font" type="font/woff2" href={interLatin} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={monoLatin} crossorigin />
   </head>

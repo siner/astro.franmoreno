@@ -13,7 +13,7 @@ const latest = (await getPublishedPosts()).slice(0, 5)
   title="404 - Página no encontrada - Fran Moreno"
   description="La página que buscas no existe"
 >
-  <section class="pt-[clamp(40px,6vw,72px)]">
+  <section data-track-location="404" class="pt-[clamp(40px,6vw,72px)]">
     <p class="font-mono text-[15px] text-mut mb-4 break-all">
       <span class="text-ok">$</span> cd <span id="requested-path">ruta</span>
     </p>
@@ -26,8 +26,8 @@ const latest = (await getPublishedPosts()).slice(0, 5)
       vistazo a los últimos artículos.
     </p>
     <div class="flex flex-wrap gap-3 mt-7">
-      <Button href="/">Volver al inicio</Button>
-      <Button href="/blog" variant="secondary">Ver el blog</Button>
+      <Button href="/" data-cta="volver-inicio">Volver al inicio</Button>
+      <Button href="/blog" variant="secondary" data-cta="ver-blog">Ver el blog</Button>
     </div>
   </section>
 
